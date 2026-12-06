@@ -37,10 +37,12 @@ export default defineNuxtConfig({
     },
     aiReady: false,
     robots: {
+        credits: false,
         groups: [
             {
-                userAgent: ["*"],
-                disallow: [""], // Preserve the existing default for all other crawlers.
+                comment: "General web search",
+                userAgent: ["Googlebot", "bingbot"],
+                allow: ["/"],
             },
             {
                 comment: "AI search and user-directed retrieval",
