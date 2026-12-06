@@ -6,6 +6,7 @@ import {
     formatTrackDuration,
     getCatalogAlbum,
     getCatalogTrack,
+    getMusicBrainzRecordingUrl,
     getTrackWritingCredit,
     musicListeningLinks,
     musicPagePaths,
@@ -13,6 +14,7 @@ import {
 
 const album = getCatalogAlbum("level-up");
 const { track, position } = getCatalogTrack(album, "baby-talk");
+const musicBrainzUrl = getMusicBrainzRecordingUrl(album, track);
 const albumPath = album.pagePath ?? musicPagePaths.levelUp;
 const releaseDate = formatMusicDate(album.date);
 const duration = formatTrackDuration(track.duration);
@@ -137,6 +139,11 @@ useMusicSchema({ album, track });
             <p>
                 {{ founders[0].name }} and {{ founders[1].name }} collaborated
                 on the track as {{ artistName }}.
+            </p>
+            <p v-if="musicBrainzUrl">
+                <a :href="musicBrainzUrl" class="link link-secondary">
+                    View the Baby Talk recording on MusicBrainz
+                </a>
             </p>
             <dl v-if="writingCredit">
                 <dt class="font-bold">{{ writingCredit.label }}</dt>

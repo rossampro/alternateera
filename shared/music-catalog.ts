@@ -1,4 +1,33 @@
 import { coverSongwriters, founders } from "./music-artist";
+import musicBrainz from "./ae-musicbrainz.json";
+
+export function getMusicBrainzRelease(album: CatalogAlbum) {
+    const { release, release_group: releaseGroup } = musicBrainz;
+    if (
+        album.name === release.title &&
+        album.upc === release.barcode_upc &&
+        album.date === release.date
+    ) {
+        return { groupUrl: releaseGroup.url, editionUrl: release.url };
+    }
+}
+
+export function getMusicBrainzRecordingUrl(
+    album: CatalogAlbum,
+    track: CatalogTrack,
+) {
+    if (!getMusicBrainzRelease(album)) return;
+
+    const position =
+        album.tracks.findIndex((item) => item.slug === track.slug) + 1;
+    const guests = track.featuredArtists
+        ?.map((slug) => featuredArtists[slug].name)
+        .join(", ");
+    const title = guests ? `${track.name} feat ${guests}` : track.name;
+    return musicBrainz.recordings.find(
+        (item) => item.track === position && item.title === title,
+    )?.url;
+}
 
 export const musicPagePaths = {
     discography: "/music",
@@ -17,6 +46,8 @@ export interface CatalogTrack {
     featuredArtists?: readonly FeaturedArtistId[];
     pagePath?: `/music/${string}`;
     explicit?: boolean;
+    cover?: boolean;
+    visualUrl?: string;
     compositionSlug?: string;
     writingCredit?:
         | "duo-composers"
@@ -36,6 +67,7 @@ export interface CatalogAlbum {
     pagePath?: `/music/${string}`;
     artworkUrl?: string;
     genre?: string;
+    spotifyDuration?: CatalogTrack["duration"];
     tracks: readonly CatalogTrack[];
 }
 
@@ -67,6 +99,9 @@ export const musicCatalog: readonly CatalogAlbum[] = [
         artworkUrl:
             "https://cdn-images.dzcdn.net/images/cover/a1553364e96f1f860271d12838381fb5/1000x1000-000000-80-0-0.jpg",
         genre: "Alternative hip-hop",
+        // Whole-second display: Apple Music's 11 raw durations total 2456.858 s;
+        // flooring each track for display before summing gives 2453 s.
+        spotifyDuration: "PT40M56S",
         tracks: [
             {
                 slug: "level-up",
@@ -76,6 +111,8 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M36S",
                 deezerId: "4386570081",
                 isrc: "USY282626348",
+                explicit: true,
+                visualUrl: "https://www.youtube.com/watch?v=jBcoaPhYoTY",
                 writingCredit: "duo-composers",
             },
             {
@@ -86,6 +123,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT4M19S",
                 deezerId: "4386570091",
                 isrc: "USY282626349",
+                explicit: true,
                 writingCredit: "duo-composers",
             },
             {
@@ -96,6 +134,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M3S",
                 deezerId: "4386570101",
                 isrc: "USY282626350",
+                explicit: true,
                 writingCredit: "duo-composers",
             },
             {
@@ -106,6 +145,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT4M11S",
                 deezerId: "4386570111",
                 isrc: "USY282626351",
+                explicit: true,
                 writingCredit: "duo-composers",
             },
             {
@@ -116,6 +156,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M27S",
                 deezerId: "4386570121",
                 isrc: "USY282626352",
+                explicit: true,
                 featuredArtists: ["jehlad"],
                 writingCredit: "duo-composers",
             },
@@ -127,6 +168,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT4M42S",
                 deezerId: "4386570131",
                 isrc: "USY282626353",
+                explicit: false,
                 featuredArtists: ["pastor-neal-presa"],
                 writingCredit: "duo-composers",
             },
@@ -138,6 +180,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT4M18S",
                 deezerId: "4386570141",
                 isrc: "USY282626354",
+                explicit: true,
                 featuredArtists: ["riston-diggs"],
                 writingCredit: "duo-composers",
             },
@@ -149,6 +192,8 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT4M1S",
                 deezerId: "4386570151",
                 isrc: "USY282626355",
+                explicit: true,
+                cover: true,
                 writingCredit: "gangstas-paradise-songwriters",
             },
             {
@@ -171,6 +216,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M30S",
                 deezerId: "4386570171",
                 isrc: "USY282626357",
+                explicit: true,
                 featuredArtists: ["mcadom"],
                 writingCredit: "duo-composers",
             },
@@ -182,6 +228,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M51S",
                 deezerId: "4386570181",
                 isrc: "USY282626358",
+                explicit: true,
                 writingCredit: "duo-composers",
             },
         ],
@@ -282,6 +329,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M2S",
                 deezerId: "3046030181",
                 isrc: "USL4R2498031",
+                explicit: true,
                 writingCredit: "duo-songwriters",
             },
         ],
@@ -525,19 +573,20 @@ export function musicListeningLinks(
     type: "album" | "track",
     item: Pick<CatalogAlbum, "appleMusicId" | "spotifyId" | "deezerId">,
 ) {
-    const links: MusicListeningLink[] = [];
+    const links: [MusicListeningLink, ...MusicListeningLink[]] = [
+        {
+            service: "Apple Music",
+            url: appleMusicUrl(
+                type === "album" ? "album" : "song",
+                item.appleMusicId,
+            ),
+        },
+    ];
     if (item.spotifyId)
-        links.push({
+        links.unshift({
             service: "Spotify",
             url: spotifyUrl(type, item.spotifyId),
         });
-    links.push({
-        service: "Apple Music",
-        url: appleMusicUrl(
-            type === "album" ? "album" : "song",
-            item.appleMusicId,
-        ),
-    });
     if (item.deezerId)
         links.push({ service: "Deezer", url: deezerUrl(type, item.deezerId) });
     return links;
@@ -553,9 +602,19 @@ export function formatMusicDate(date: CatalogAlbum["date"]) {
 }
 
 export function formatTrackDuration(duration: CatalogTrack["duration"]) {
+    return formatMusicSeconds(getDisplayedDurationSeconds(duration));
+}
+
+export function getDisplayedDurationSeconds(
+    duration: CatalogTrack["duration"],
+) {
     const [, minutes = "0", seconds = "0"] =
         /^PT(?:(\d+)M)?(?:(\d+)(?:\.\d+)?S)?$/.exec(duration) ?? [];
-    return `${minutes}:${seconds.padStart(2, "0")}`;
+    return Number(minutes) * 60 + Number(seconds);
+}
+
+export function formatMusicSeconds(seconds: number) {
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
 export function getTrackComposition(album: CatalogAlbum, track: CatalogTrack) {

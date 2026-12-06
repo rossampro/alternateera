@@ -2,15 +2,19 @@
 import { artistName } from "../../../shared/music-artist";
 import {
     formatMusicDate,
+    formatTrackDuration,
     getCatalogAlbum,
+    getMusicBrainzRelease,
     musicListeningLinks,
     musicPagePaths,
     releaseFormats,
 } from "../../../shared/music-catalog";
 
 const album = getCatalogAlbum("level-up");
+const musicBrainzRelease = getMusicBrainzRelease(album);
 const releaseDate = formatMusicDate(album.date);
 const listeningLinks = musicListeningLinks("album", album);
+const titleTrackVisual = album.tracks[0]?.visualUrl;
 const title = `${album.name} | ${artistName}`;
 const artworkAlt = `${album.name} album cover by ${artistName}`;
 const description = `${album.name} is an independent alternative hip-hop album by ${artistName}, released ${releaseDate}. Stream the album and explore all ${album.tracks.length} tracks and their credits.`;
@@ -80,6 +84,12 @@ useMusicSchema({ album });
                         <dt class="font-bold">UPC</dt>
                         <dd>{{ album.upc }}</dd>
                     </div>
+                    <div v-if="album.spotifyDuration">
+                        <dt class="font-bold">Runtime (Spotify)</dt>
+                        <dd>
+                            {{ formatTrackDuration(album.spotifyDuration) }}
+                        </dd>
+                    </div>
                 </dl>
 
                 <MusicListeningLinks
@@ -89,11 +99,20 @@ useMusicSchema({ album });
                     class="mt-6"
                 />
                 <a
-                    href="https://www.youtube.com/watch?v=jBcoaPhYoTY"
+                    v-if="titleTrackVisual"
+                    :href="titleTrackVisual"
                     class="link link-secondary mt-4 inline-block"
                 >
                     Watch the title track’s official animated visual on YouTube
                 </a>
+                <p v-if="musicBrainzRelease" class="mt-2">
+                    <a
+                        :href="musicBrainzRelease.editionUrl"
+                        class="link link-secondary"
+                    >
+                        Digital release on MusicBrainz
+                    </a>
+                </p>
             </div>
         </header>
 

@@ -39,6 +39,9 @@ export default defineNuxtConfig({
         },
     },
     aiReady: false,
+    sitemap: {
+        urls: Object.values(musicPagePaths),
+    },
     robots: {
         credits: false,
         groups: [

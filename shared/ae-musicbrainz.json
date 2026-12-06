@@ -1,0 +1,87 @@
+{
+    "artist": {
+        "name": "Alternate Era",
+        "mbid": "9763d482-8f92-410a-81da-f716eee8ed37",
+        "url": "https://musicbrainz.org/artist/9763d482-8f92-410a-81da-f716eee8ed37"
+    },
+    "release_group": {
+        "title": "Level Up",
+        "mbid": "f83da75d-9297-42ec-970d-bbf7c8b6d1e2",
+        "url": "https://musicbrainz.org/release-group/f83da75d-9297-42ec-970d-bbf7c8b6d1e2"
+    },
+    "release": {
+        "title": "Level Up",
+        "mbid": "b2fd572a-97d9-4f58-b864-d25699947e4b",
+        "url": "https://musicbrainz.org/release/b2fd572a-97d9-4f58-b864-d25699947e4b",
+        "barcode_upc": "194171179341",
+        "date": "2026-11-23"
+    },
+    "recordings": [
+        {
+            "track": 1,
+            "title": "Level Up",
+            "mbid": "5d20592d-e3d7-41db-ae4e-9f44863ec415",
+            "url": "https://musicbrainz.org/recording/5d20592d-e3d7-41db-ae4e-9f44863ec415"
+        },
+        {
+            "track": 2,
+            "title": "NWO",
+            "mbid": "54fb2e3a-35c4-499f-9873-7c1677263b86",
+            "url": "https://musicbrainz.org/recording/54fb2e3a-35c4-499f-9873-7c1677263b86"
+        },
+        {
+            "track": 3,
+            "title": "NPC",
+            "mbid": "531f3333-c519-4190-8290-8a99c2a46418",
+            "url": "https://musicbrainz.org/recording/531f3333-c519-4190-8290-8a99c2a46418"
+        },
+        {
+            "track": 4,
+            "title": "Fade Away",
+            "mbid": "67a493c1-1161-4937-ad14-6c41add1c3eb",
+            "url": "https://musicbrainz.org/recording/67a493c1-1161-4937-ad14-6c41add1c3eb"
+        },
+        {
+            "track": 5,
+            "title": "Is This What It Means To Be Free? feat Jehlad",
+            "mbid": "251409be-ab6a-4694-a493-ea1476078ad2",
+            "url": "https://musicbrainz.org/recording/251409be-ab6a-4694-a493-ea1476078ad2"
+        },
+        {
+            "track": 6,
+            "title": "Thank You For Loving Us feat Pastor Neal Presa",
+            "mbid": "5bf320ec-2bb8-4a6a-b85a-cceeeb42e94e",
+            "url": "https://musicbrainz.org/recording/5bf320ec-2bb8-4a6a-b85a-cceeeb42e94e"
+        },
+        {
+            "track": 7,
+            "title": "Perseverance feat Riston Diggs",
+            "mbid": "a1467f6f-afec-4850-bf9c-c9444dd5de3d",
+            "url": "https://musicbrainz.org/recording/a1467f6f-afec-4850-bf9c-c9444dd5de3d"
+        },
+        {
+            "track": 8,
+            "title": "Gangsta's Paradise",
+            "mbid": "65449031-ee89-4dfc-aaac-27687ffc97e3",
+            "url": "https://musicbrainz.org/recording/65449031-ee89-4dfc-aaac-27687ffc97e3"
+        },
+        {
+            "track": 9,
+            "title": "Baby Talk",
+            "mbid": "b78a917a-b6f1-45c2-a114-5615eeed2bf9",
+            "url": "https://musicbrainz.org/recording/b78a917a-b6f1-45c2-a114-5615eeed2bf9"
+        },
+        {
+            "track": 10,
+            "title": "Fairy Land feat McAdom",
+            "mbid": "40fc3782-7147-454e-b1f4-e79e7fe38317",
+            "url": "https://musicbrainz.org/recording/40fc3782-7147-454e-b1f4-e79e7fe38317"
+        },
+        {
+            "track": 11,
+            "title": "Truly Real",
+            "mbid": "bfb0c015-742a-4c36-8939-ce37ebfb5f44",
+            "url": "https://musicbrainz.org/recording/bfb0c015-742a-4c36-8939-ce37ebfb5f44"
+        }
+    ]
+}

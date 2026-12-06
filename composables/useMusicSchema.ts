@@ -1,6 +1,9 @@
 import {
     artistId,
+    artistFoundingDate,
+    artistLocations,
     artistName,
+    artistProfiles,
     coverSongwriters,
     founders,
     siteOrigin,
@@ -9,6 +12,8 @@ import {
     appleMusicUrl,
     deezerUrl,
     featuredArtists,
+    getMusicBrainzRecordingUrl,
+    getMusicBrainzRelease,
     getTrackComposition,
     musicCatalog,
     musicListeningLinks,
@@ -27,13 +32,11 @@ const albumId = (album: CatalogAlbum) => entityId(`album-${album.slug}`);
 const trackId = (album: CatalogAlbum, track: CatalogTrack) =>
     entityId(`recording-${album.slug}-${track.slug}`);
 
-const sanDiego = { "@type": "City", name: "San Diego, California" };
-const manhattan = { "@type": "Place", name: "Manhattan, New York" };
-
 function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
     const albumReference = reference(albumId(album));
     const releaseId = entityId(`release-${album.slug}-digital`);
     const artworkId = entityId(`artwork-${album.slug}`);
+    const musicBrainzRelease = getMusicBrainzRelease(album);
     const albumUrl = album.pagePath
         ? `${siteOrigin}${album.pagePath}`
         : appleMusicUrl("album", album.appleMusicId);
@@ -56,6 +59,7 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
         numTracks: album.tracks.length,
         ...(!selectedTrack && { track: tracklist }),
         url: albumUrl,
+        ...(musicBrainzRelease && { sameAs: [musicBrainzRelease.groupUrl] }),
         ...(album.artworkUrl && { image: reference(artworkId) }),
         genre: album.genre,
         potentialAction: listenActions("album", album),
@@ -63,6 +67,7 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
     };
     const recordings = pageTracks.map((track) => {
         const composition = getTrackComposition(album, track);
+        const musicBrainzUrl = getMusicBrainzRecordingUrl(album, track);
         return {
             "@id": trackId(album, track),
             "@type": "MusicRecording",
@@ -75,10 +80,12 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
             ],
             inAlbum: albumReference,
             duration: track.duration,
+            ...(track.explicit === true && { contentRating: "Explicit" }),
             isrcCode: track.isrc,
             url: track.pagePath
                 ? `${siteOrigin}${track.pagePath}`
                 : appleMusicUrl("song", track.appleMusicId),
+            ...(musicBrainzUrl && { sameAs: [musicBrainzUrl] }),
             potentialAction: listenActions("track", track),
             ...(composition && {
                 recordingOf: reference(
@@ -138,6 +145,10 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
                       releaseOf: albumReference,
                       datePublished: album.date,
                       musicReleaseFormat: "https://schema.org/DigitalFormat",
+                      duration: album.spotifyDuration,
+                      ...(musicBrainzRelease && {
+                          sameAs: [musicBrainzRelease.editionUrl],
+                      }),
                       identifier: {
                           "@type": "PropertyValue",
                           propertyID: "UPC",
@@ -179,20 +190,6 @@ export function useMusicSchema({
     const mainEntity = album
         ? reference(track ? trackId(album, track) : albumId(album))
         : artist;
-    const sameAs = GetSocialLinks()
-        .filter((link) =>
-            [
-                "Apple",
-                "Spotify",
-                "Instagram",
-                "X",
-                "Youtube",
-                "TikTok",
-            ].includes(link.name),
-        )
-        .map((link) => link.uri);
-    sameAs.push(deezerUrl("artist", "14839079"));
-
     useSchemaOrg([
         defineWebPage({ about: mainEntity, mainEntity }),
         {
@@ -200,10 +197,16 @@ export function useMusicSchema({
             "@type": ["Organization", "MusicGroup"],
             name: artistName,
             url: `${siteOrigin}/`,
-            sameAs,
-            foundingDate: "2018-01",
-            foundingLocation: sanDiego,
-            location: [sanDiego, manhattan],
+            sameAs: Object.values(artistProfiles),
+            foundingDate: artistFoundingDate,
+            foundingLocation: {
+                "@type": "City",
+                name: artistLocations.founding,
+            },
+            location: artistLocations.current.map((name) => ({
+                "@type": "Place",
+                name,
+            })),
             genre: [
                 "Alternative hip-hop",
                 "Hip-hop/rap",
