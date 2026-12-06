@@ -31,7 +31,7 @@ const links: Link[] = [
         "simple-icons:x"),
     new Link(
         "Youtube",
-        "https://youtube.com/@alternateeraofficial",
+        "https://www.youtube.com/@alternateeraofficial",
         "simple-icons:youtube",
     ),
     new Link(

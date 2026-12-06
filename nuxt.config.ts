@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineOrganization } from "nuxt-schema-org/schema";
+import { siteOrigin } from "./shared/music-artist";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -18,10 +19,11 @@ export default defineNuxtConfig({
     css: ["~/assets/app.css"],
     site: {
         name: "Alternate Era",
-        url: "https://www.alternateera.com",
+        url: siteOrigin,
     },
     schemaOrg: {
         identity: defineOrganization({
+            "@type": ["Organization", "MusicGroup"],
             name: "Alternate Era",
             logo: "/alteralogotransparent.png",
         }),

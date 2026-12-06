@@ -24,13 +24,7 @@ defineOgImage("AeOg", {
     image: ogImage.value,
 });
 
-defineWebPage({
-    name: title,
-    description,
-    publisher: {
-        "@id": "#identity"
-    }
-});
+useMusicSchema({ includeCatalog: true });
 
 const bgImg = computed(() => {
     const imgUrl = img(
@@ -239,6 +233,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                         </div>
                     </div>
                 </div>
+                <Musiccatalog />
             </div>
         </section>
 

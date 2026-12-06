@@ -5,6 +5,7 @@ useSeoMeta({
     ogTitle: "About Us | Alternate Era",
     ogDescription: "Learn about the founders and the story of Alternate Era.",
 });
+useMusicSchema();
 
 const img = useImage();
 
@@ -44,7 +45,7 @@ const clockImg = computed(() => {
                     </p>
                     <div class="text-left text-lg md:text-xl space-y-6 text-base-content/90 font-medium">
                         <p>
-                            Ross A.M. and C-Lock the Watchman founded Alternate Era in 2018. We're an independent alternative hip-hop duo and multimedia creator collective. Our music blends hip-hop with alternative rock, psychedelic textures, and electronic production.
+                            Ross A.M. and C-Lock the Watchman founded Alternate Era in the San Diego area in January 2018. We're an independent alternative hip-hop duo and multimedia creator collective based in San Diego, California, and Manhattan, New York. Our music blends hip-hop with alternative rock, psychedelic textures, and electronic production.
                         </p>
                         <p>
                             Our releases include the EPs <em>Ascension</em> (2018) and <em>Trips on the Space-Whip</em> (2019), the single “Sway With Me” (2025), and the album <a href="https://open.spotify.com/album/2OJfFwVmsZpSboWHkR8Lqe" class="link link-secondary"><em>Level Up</em></a>, released November 23, 2026. “Baby Talk” is <a href="https://open.spotify.com/track/7E6x9RhPTr2GZNBDaR8gOT" class="link link-secondary">track nine</a> on the album.
