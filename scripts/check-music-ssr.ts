@@ -314,13 +314,13 @@ try {
                 return root && "__vue_app__" in root;
             });
             const documentTime = await page.evaluate(() => performance.timeOrigin);
-            for (const [path, entity] of [
-                [musicPagePaths.babyTalk, songId],
-                [musicPagePaths.levelUp, albumId],
+            for (const [path, entity, entityType] of [
+                [musicPagePaths.babyTalk, songId, "MusicRecording"],
+                [musicPagePaths.levelUp, albumId, "MusicAlbum"],
             ] as const) {
                 await page.locator(`a[href="${path}"]`).first().click();
                 await page.waitForURL(baseUrl + path);
-                await page.waitForFunction(({ webpage, entity }) => {
+                await page.waitForFunction(({ webpage, entity, entityType }) => {
                     const scripts = document.querySelectorAll('script[type="application/ld+json"]');
                     const nodes: Node[] = Array.from(scripts).flatMap(
                         script => JSON.parse(script.textContent ?? "{}")["@graph"] ?? [],
@@ -328,8 +328,9 @@ try {
                     const pages = nodes.filter(node => node["@type"] === "WebPage");
                     return pages.length === 1
                         && pages[0]?.["@id"] === webpage
-                        && pages[0]?.mainEntity?.["@id"] === entity;
-                }, { webpage: `${siteOrigin}${path}#webpage`, entity });
+                        && pages[0]?.mainEntity?.["@id"] === entity
+                        && nodes.some(node => node["@id"] === entity && node["@type"] === entityType);
+                }, { webpage: `${siteOrigin}${path}#webpage`, entity, entityType });
                 assert.equal(await page.evaluate(() => performance.timeOrigin), documentTime);
             }
             console.log("Album → recording → album client-side JSON-LD checks passed.");
