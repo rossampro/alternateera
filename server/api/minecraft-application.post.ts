@@ -51,12 +51,15 @@ async function releaseApplicationEmail(config: ReturnType<typeof useRuntimeConfi
 }
 
 export default defineEventHandler(async (event) => {
-    const body = await readBody<Record<string, unknown>>(event);
+    const body = await readSubmission(event, 16 * 1024);
     assertNotSpam(body);
 
-    const requiredStrings = ["email", "discordUsername", "platform", "ageRange", "whyJoin", "banHistory"];
+    const requiredStrings = ["email", "discordUsername", "platform", "ageRange", "whyJoin", "banHistory"] as const;
 
-    if (requiredStrings.some((field) => typeof body[field] !== "string" || !body[field]?.toString().trim())) {
+    if (requiredStrings.some((field) => {
+        const value = body[field];
+        return typeof value !== "string" || !value.trim();
+    })) {
         throw createError({ statusCode: 400, statusMessage: "Complete all required fields." });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email as string)) {
@@ -69,7 +72,7 @@ export default defineEventHandler(async (event) => {
     if (typeof body[usernameField] !== "string" || !body[usernameField].trim()) {
         throw createError({ statusCode: 400, statusMessage: body.platform === "Java PC" ? "Enter your Java username." : "Enter your Bedrock gamertag." });
     }
-    if (!Array.isArray(body.playerTypes) || !body.playerTypes.length || body.playerTypes.some((type) => !playerTypes.includes(type))) {
+    if (!Array.isArray(body.playerTypes) || !body.playerTypes.length || body.playerTypes.length > playerTypes.length || body.playerTypes.some((type) => !playerTypes.includes(type))) {
         throw createError({ statusCode: 400, statusMessage: "Choose at least one player type." });
     }
     if (body.banHistory !== "No" && body.banHistory !== "Yes") {
@@ -80,6 +83,17 @@ export default defineEventHandler(async (event) => {
     }
     if (body.joinedDiscord !== true || body.agreesRules !== true || body.understandsNoGuarantee !== true) {
         throw createError({ statusCode: 400, statusMessage: "Confirm Discord membership and both required agreements." });
+    }
+    const banExplanation = body.banHistory === "Yes" ? body.banExplanation as string : "";
+    const fieldLengths = [
+        [body.email as string, 254],
+        [body.discordUsername as string, 100],
+        [body[usernameField], 100],
+        [body.whyJoin as string, 1024],
+        [banExplanation, 1024],
+    ] as const;
+    if (fieldLengths.some(([value, maxLength]) => value.length > maxLength)) {
+        throw createError({ statusCode: 400, statusMessage: "One or more application fields are too long." });
     }
 
     const config = useRuntimeConfig(event);
@@ -102,12 +116,23 @@ export default defineEventHandler(async (event) => {
     }
 
     try {
-        const { website, formStartedAt, ...applicationBody } = body;
         const application = {
-            ...applicationBody,
             email,
+            discordUsername: body.discordUsername,
+            platform: body.platform,
+            javaUsername: usernameField === "javaUsername" ? body[usernameField] : "",
+            bedrockGamertag: usernameField === "bedrockGamertag" ? body[usernameField] : "",
+            ageRange: body.ageRange,
+            whyJoin: body.whyJoin,
+            playerTypes: body.playerTypes,
+            banHistory: body.banHistory,
+            banExplanation,
+            joinedDiscord: true,
+            agreesRules: true,
+            understandsNoGuarantee: true,
+            emailOptIn: body.emailOptIn === true,
             submittedAt,
-            emailProvider: body.emailOptIn ? config.minecraftEmailProvider || "MailerLite" : null,
+            emailProvider: body.emailOptIn === true ? config.minecraftEmailProvider || "MailerLite" : null,
         };
 
         if (config.minecraftApplicationDestination) {
@@ -131,11 +156,11 @@ export default defineEventHandler(async (event) => {
                             { name: "Email", value: clip(body.email), inline: true },
                             { name: "Discord", value: clip(body.discordUsername), inline: true },
                             { name: "Platform", value: clip(body.platform), inline: true },
-                            { name: "Minecraft Name", value: clip(body.javaUsername || body.bedrockGamertag), inline: true },
+                            { name: "Minecraft Name", value: clip(body[usernameField]), inline: true },
                             { name: "Age", value: clip(body.ageRange), inline: true },
-                            { name: "Email opt-in", value: body.emailOptIn ? "Yes" : "No", inline: true },
+                            { name: "Email opt-in", value: application.emailOptIn ? "Yes" : "No", inline: true },
                             { name: "Player types", value: clip((body.playerTypes as string[]).join(", ")) },
-                            { name: "Ban history", value: clip(body.banHistory === "Yes" ? body.banExplanation : "No") },
+                            { name: "Ban history", value: clip(banExplanation || "No") },
                             { name: "Why join?", value: clip(body.whyJoin) },
                         ],
                     }],

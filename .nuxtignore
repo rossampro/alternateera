@@ -1,1 +1,4 @@
 content/blog/.obsidian
+# SMP paused: keep the page and submission endpoint out of the build.
+pages/minecraft.vue
+server/api/minecraft-application.post.ts

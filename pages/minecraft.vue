@@ -184,12 +184,12 @@ async function submitApplication() {
                         <div class="grid gap-6 md:grid-cols-2">
                             <label class="form-control">
                                 <span class="label-text mb-2 font-bold">Email address *</span>
-                                <input v-model.trim="form.email" type="email" autocomplete="email" class="input input-bordered" :class="{ 'input-error': errors.email }" aria-describedby="email-error" required />
+                                <input v-model.trim="form.email" type="email" autocomplete="email" maxlength="254" class="input input-bordered" :class="{ 'input-error': errors.email }" aria-describedby="email-error" required />
                                 <span v-if="errors.email" id="email-error" class="mt-1 text-sm text-error">{{ errors.email }}</span>
                             </label>
                             <label class="form-control">
                                 <span class="label-text mb-2 font-bold">Discord username *</span>
-                                <input v-model.trim="form.discordUsername" type="text" autocomplete="username" class="input input-bordered" :class="{ 'input-error': errors.discordUsername }" aria-describedby="discord-error" required />
+                                <input v-model.trim="form.discordUsername" type="text" autocomplete="username" maxlength="100" class="input input-bordered" :class="{ 'input-error': errors.discordUsername }" aria-describedby="discord-error" required />
                                 <span v-if="errors.discordUsername" id="discord-error" class="mt-1 text-sm text-error">{{ errors.discordUsername }}</span>
                             </label>
                         </div>
@@ -210,12 +210,12 @@ async function submitApplication() {
                             </label>
                             <label v-if="form.platform === 'Java PC'" class="form-control">
                                 <span class="label-text mb-2 font-bold">Minecraft Java username *</span>
-                                <input v-model.trim="form.javaUsername" type="text" class="input input-bordered" :class="{ 'input-error': errors.javaUsername }" required />
+                                <input v-model.trim="form.javaUsername" type="text" maxlength="100" class="input input-bordered" :class="{ 'input-error': errors.javaUsername }" required />
                                 <span v-if="errors.javaUsername" class="mt-1 text-sm text-error">{{ errors.javaUsername }}</span>
                             </label>
                             <label v-else-if="form.platform" class="form-control">
                                 <span class="label-text mb-2 font-bold">Minecraft Bedrock gamertag *</span>
-                                <input v-model.trim="form.bedrockGamertag" type="text" class="input input-bordered" :class="{ 'input-error': errors.bedrockGamertag }" required />
+                                <input v-model.trim="form.bedrockGamertag" type="text" maxlength="100" class="input input-bordered" :class="{ 'input-error': errors.bedrockGamertag }" required />
                                 <span v-if="errors.bedrockGamertag" class="mt-1 text-sm text-error">{{ errors.bedrockGamertag }}</span>
                             </label>
                             <label class="form-control">
@@ -235,7 +235,7 @@ async function submitApplication() {
 
                         <label class="form-control">
                             <span class="label-text mb-2 font-bold">Why do you want to join the Alternate Era Minecraft server? *</span>
-                            <textarea v-model.trim="form.whyJoin" rows="5" class="textarea textarea-bordered" :class="{ 'textarea-error': errors.whyJoin }" required></textarea>
+                            <textarea v-model.trim="form.whyJoin" rows="5" maxlength="1024" class="textarea textarea-bordered" :class="{ 'textarea-error': errors.whyJoin }" required></textarea>
                             <span v-if="errors.whyJoin" class="mt-1 text-sm text-error">{{ errors.whyJoin }}</span>
                         </label>
 
@@ -260,7 +260,7 @@ async function submitApplication() {
 
                         <label v-if="form.banHistory === 'Yes'" class="form-control">
                             <span class="label-text mb-2 font-bold">Please explain *</span>
-                            <textarea v-model.trim="form.banExplanation" rows="4" class="textarea textarea-bordered" :class="{ 'textarea-error': errors.banExplanation }"></textarea>
+                            <textarea v-model.trim="form.banExplanation" rows="4" maxlength="1024" class="textarea textarea-bordered" :class="{ 'textarea-error': errors.banExplanation }"></textarea>
                             <span v-if="errors.banExplanation" class="mt-1 text-sm text-error">{{ errors.banExplanation }}</span>
                         </label>
 

@@ -4,7 +4,6 @@ withDefaults(defineProps<{
 }>(), {
   image: undefined
 })
-
 </script>
 
 <template>

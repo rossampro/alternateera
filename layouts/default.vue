@@ -13,7 +13,6 @@
                         <li><a href="/#skits">Skits</a></li>
                         <li><a href="/#music">Music</a></li>
                         <li><a href="/#gaming">Gaming</a></li>
-                        <li><NuxtLink to="/minecraft">Minecraft</NuxtLink></li>
                         <li><a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer">Store</a></li>
                         <li><a href="/#contact">Contact</a></li>
                     </ul>
@@ -29,7 +28,6 @@
                     <li><a href="/#skits" class="hover:text-primary transition-colors">Skits</a></li>
                     <li><a href="/#music" class="hover:text-secondary transition-colors">Music</a></li>
                     <li><a href="/#gaming" class="hover:text-accent transition-colors">Gaming</a></li>
-                    <li><NuxtLink to="/minecraft" class="hover:text-success transition-colors">Minecraft</NuxtLink></li>
                     <li><a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Store</a></li>
                     <li><a href="/#contact" class="btn btn-primary btn-sm ml-4 shadow-[0_0_15px_var(--color-primary)]">Follow Us</a></li>
                 </ul>

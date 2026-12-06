@@ -9,12 +9,12 @@
 
         <form v-if="!formSubmitted" @submit.prevent="submitForm" class="space-y-4">
             <div>
-                <input v-model="email" aria-label="email" aria-required="true" type="email" name="fields[email]"
+                <input v-model="email" aria-label="email" aria-required="true" type="email" name="fields[email]" maxlength="254"
                     placeholder="Email" autocomplete="email" class="input input-bordered w-full" required />
                 <p v-if="email && !isEmailValid" class="text-error text-xs mt-1">Please enter a valid email address.</p>
             </div>
 
-            <input v-model="name" aria-label="name" aria-required="true" type="text" name="fields[name]"
+            <input v-model="name" aria-label="name" aria-required="true" type="text" name="fields[name]" maxlength="100"
                 placeholder="First Name" autocomplete="given-name" class="input input-bordered w-full" required />
 
             <p class="text-sm text-base-content">

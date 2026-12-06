@@ -1,6 +1,6 @@
-# Nuxt 3 Minimal Starter
+# Alternate Era
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Alternate Era's public website runs on [Nuxt 4](https://nuxt.com/docs/4.x/getting-started/introduction). Use Node 26 and `bun install --frozen-lockfile` to reproduce the committed dependencies.
 
 ## Setup
 
@@ -74,7 +74,14 @@ bun run preview
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
+Set `NUXT_APP_SECRET` to a random secret of at least 32 characters in Vercel
+before deploying. Nuxt OG Image uses it to sign generated image URLs. Use
+`bunx nuxt-og-image generate-secret` to create a value.
+
 ## Minecraft applications
+
+The SMP is paused. `.nuxtignore` disables the page and application endpoint.
+The configuration below is for when applications reopen.
 
 The `/minecraft` page uses these environment variables:
 
@@ -92,4 +99,4 @@ SUPABASE_MINECRAFT_APPLICATION_EMAILS_TABLE=minecraft_application_emails
 
 Configure at least one application delivery target: `DISCORD_MINECRAFT_APPLICATION_WEBHOOK` or `MINECRAFT_APPLICATION_DESTINATION`. `MINECRAFT_APPLICATION_DESTINATION` must accept a JSON `POST`. `MAILERLITE_API_TOKEN` and `MAILERLITE_GROUP_ID` are required only when email opt-ins should be sent to MailerLite.
 
-Duplicate applications are blocked with Supabase. Run `supabase/minecraft_application_emails.sql` once in Supabase, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env` and Vercel. The table stores a SHA-256 hash of the normalized email, not the raw email address. Keep private values in `.env` and Vercel environment variables; never commit them.
+Duplicate applications are blocked with Supabase. Run `supabase/minecraft_application_emails.sql` in Supabase, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env` and Vercel. Reapply the SQL to existing installations to enable row-level security and remove public table access. If you use a custom table, apply the same permissions to that table. The table stores a SHA-256 hash of the normalized email, not the raw email address. Keep private values in `.env` and Vercel environment variables; never commit them.
