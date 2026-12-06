@@ -19,6 +19,7 @@ import {
     getTrackComposition,
     musicCatalog,
     musicListeningLinks,
+    youtubeWatchUrl,
     type CatalogAlbum,
     type CatalogTrack,
 } from "../shared/music-catalog";
@@ -83,6 +84,17 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
             ],
             inAlbum: albumReference,
             duration: track.duration,
+            ...(track.visual && {
+                musicVideo: {
+                    "@type": "VideoObject",
+                    name: `${artistName} – ${track.name} (Animated Visual)`,
+                    url: youtubeWatchUrl(track.visual.videoId),
+                    embedUrl: `https://www.youtube.com/embed/${track.visual.videoId}`,
+                    thumbnailUrl: `https://i.ytimg.com/vi/${track.visual.videoId}/hqdefault.jpg`,
+                    uploadDate: track.visual.publishedAt,
+                    duration: track.visual.duration,
+                },
+            }),
             ...(track.explicit === true && { contentRating: "Explicit" }),
             isrcCode: track.isrc,
             url: track.pagePath

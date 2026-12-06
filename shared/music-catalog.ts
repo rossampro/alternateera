@@ -42,7 +42,11 @@ export interface CatalogTrack {
     pagePath?: `/music/${string}`;
     explicit?: boolean;
     cover?: boolean;
-    visualUrl?: string;
+    visual?: {
+        videoId: string;
+        publishedAt: `${number}-${number}-${number}T${string}`;
+        duration: `PT${string}`;
+    };
     compositionSlug?: string;
     writingCredit?:
         | "duo-composers"
@@ -107,7 +111,11 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 deezerId: "4386570081",
                 isrc: "USY282626348",
                 explicit: true,
-                visualUrl: "https://www.youtube.com/watch?v=jBcoaPhYoTY",
+                visual: {
+                    videoId: "jBcoaPhYoTY",
+                    publishedAt: "2026-11-23T14:00:10Z",
+                    duration: "PT3M36S",
+                },
                 writingCredit: "duo-composers",
             },
             {
@@ -284,6 +292,11 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M33S",
                 deezerId: "3343498291",
                 isrc: "USHM22537141",
+                visual: {
+                    videoId: "uIm_N5IyAYo",
+                    publishedAt: "2025-07-09T02:15:08Z",
+                    duration: "PT3M41S",
+                },
                 writingCredit: "duo-songwriters",
             },
             {
@@ -324,6 +337,11 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT3M2S",
                 deezerId: "3046030181",
                 isrc: "USL4R2498031",
+                visual: {
+                    videoId: "jmSAeINdo1Y",
+                    publishedAt: "2024-10-31T04:00:06Z",
+                    duration: "PT3M8S",
+                },
                 explicit: true,
                 writingCredit: "duo-songwriters",
             },
@@ -542,6 +560,9 @@ export const deezerUrl = (type: "artist" | "album" | "track", id: string) =>
 export const spotifyUrl = (type: "album" | "track", id: string) =>
     `https://open.spotify.com/${type}/${id}`;
 
+export const youtubeWatchUrl = (videoId: string) =>
+    `https://www.youtube.com/watch?v=${videoId}`;
+
 export const releaseFormats: Record<CatalogAlbum["format"], string> = {
     AlbumRelease: "Album",
     EPRelease: "EP",
@@ -594,7 +615,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC",
 });
 
-export function formatMusicDate(date: CatalogAlbum["date"]) {
+export function formatMusicDate(date: CatalogAlbum["date"] | NonNullable<CatalogTrack["visual"]>["publishedAt"]) {
     return dateFormat.format(new Date(date));
 }
 

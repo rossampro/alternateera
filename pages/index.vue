@@ -1,14 +1,21 @@
 <script setup lang="ts">
-import { musicPagePaths } from "../shared/music-catalog";
+import { formatMusicDate, formatTrackDuration, musicCatalog, musicPagePaths, spotifyUrl, youtubeWatchUrl } from "../shared/music-catalog";
+
+const latestVisuals = musicCatalog
+    .flatMap(album => album.tracks.flatMap(track =>
+        track.visual ? [{ album, track, visual: track.visual }] : [],
+    ))
+    .sort((a, b) => b.visual.publishedAt.localeCompare(a.visual.publishedAt))
+    .slice(0, 3);
 
 const title = "Independent Alternative Hip-Hop Duo";
-const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.";
+const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, and gaming livestreams.";
 
 useSeoMeta({
     title,
     description,
     ogTitle: `Alternate Era | ${title}`,
-    ogDescription: "Music, animated visuals, comedy skits, and gaming livestreams by Alternate Era.",
+    ogDescription: "Music, animated visuals, and gaming livestreams by Alternate Era.",
 });
 
 const img = useImage();
@@ -61,7 +68,6 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                         ENTERTAINMENT // REFINED CHAOS
                     </p>
                     <div class="flex flex-wrap justify-center gap-4 mb-10">
-                        <a href="#skits" class="btn btn-outline border-primary text-primary-content hover:bg-primary hover:text-base-100 box-neon-primary rounded-none border-2">Skits</a>
                         <NuxtLink :to="musicPagePaths.discography" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">Music</NuxtLink>
                         <a href="#gaming" class="btn btn-outline border-accent text-accent-content hover:bg-accent hover:text-base-100 box-neon-accent rounded-none border-2">Gaming</a>
                         <a href="/about" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">About</a>
@@ -69,7 +75,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     </div>
                 </div>
                 <div class="mt-12 animate-bounce">
-                    <a href="#skits" class="text-base-content/50 hover:text-primary transition-colors">
+                    <a href="#gaming" aria-label="Scroll to Gaming" class="text-base-content/50 hover:text-primary transition-colors">
                         <Icon name="heroicons:chevron-down" class="w-10 h-10" />
                     </a>
                 </div>
@@ -164,7 +170,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
             <div class="container mx-auto px-4 relative z-10">
                 <div class="text-center mb-16">
                     <h2 class="text-5xl font-black mb-4 uppercase tracking-widest text-secondary text-neon">Music</h2>
-                    <p class="text-xl text-base-content/70 max-w-2xl mx-auto">The sonic foundation of the Alternate Era.</p>
+                     <p class="text-xl text-base-content/70 max-w-2xl mx-auto">Watch our latest animated visuals.</p>
                     <p class="mt-3 text-base-content/80">
                         Listen to our album <NuxtLink :to="musicPagePaths.levelUp" class="link link-secondary font-bold">Level Up</NuxtLink> on
                         <a href="https://open.spotify.com/album/2OJfFwVmsZpSboWHkR8Lqe" class="link link-secondary">Spotify</a>
@@ -177,60 +183,22 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     </p>
                 </div>
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                    <div class="card bg-base-200 shadow-2xl box-neon-secondary group overflow-hidden border border-base-300 hover:-translate-y-2 transition-transform duration-300">
+                    <div v-for="{ album, track, visual } in latestVisuals" :key="visual.videoId" class="card bg-base-200 shadow-2xl box-neon-secondary group overflow-hidden border border-base-300 hover:-translate-y-2 transition-transform duration-300">
                         <figure class="px-4 pt-4 relative">
                             <div class="absolute inset-0 bg-gradient-to-t from-base-200 to-transparent z-10"></div>
                             <videoplayer
-                                video-id="uIm_N5IyAYo"
+                                :video-id="visual.videoId"
                                 class="h-48 md:h-64 w-full rounded-box object-cover shadow-lg relative z-20"
                             />
                         </figure>
                         <div class="card-body items-center text-center">
-                            <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">Sway With Me</h3>
-                            <p class="text-sm opacity-80 mb-4">Psychedelic Soundscape, perfect for a late night drive through the desert.</p>
+                            <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">{{ track.name }}</h3>
+                            <p class="text-sm opacity-80 mb-4">
+                                Animated visual · <time :datetime="visual.publishedAt">{{ formatMusicDate(visual.publishedAt) }}</time> · {{ formatTrackDuration(visual.duration) }}
+                            </p>
                             <div class="card-actions w-full">
-                                <NuxtLink to="https://www.youtube.com/watch?v=JNdUTsWolgE" target="_blank" class="btn btn-secondary w-full rounded-none">
-                                    Listen Now
-                                </NuxtLink>
-                                <a href="https://open.spotify.com/album/7MRMkcxikhtv7fmKn3jvoe" class="link link-secondary mx-auto text-sm">Sway With Me on Spotify</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card bg-base-200 shadow-2xl box-neon-secondary group overflow-hidden border border-base-300 hover:-translate-y-2 transition-transform duration-300">
-                        <figure class="px-4 pt-4 relative">
-                            <div class="absolute inset-0 bg-gradient-to-t from-base-200 to-transparent z-10"></div>
-                            <videoplayer
-                                video-id="jmSAeINdo1Y"
-                                class="h-48 md:h-64 w-full rounded-box object-cover shadow-lg relative z-20"
-                            />
-                        </figure>
-                        <div class="card-body items-center text-center">
-                            <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">King of the Jungle</h3>
-                            <p class="text-sm opacity-80 mb-4">Channel your inner animal with this high energy, in your face track.</p>
-                            <div class="card-actions w-full">
-                                <NuxtLink to="https://open.spotify.com/album/5ajHxE6FkBOrljMwm4EhfE" target="_blank" class="btn btn-secondary w-full rounded-none">
-                                    Listen Now
-                                </NuxtLink>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card bg-base-200 shadow-2xl box-neon-secondary group overflow-hidden border border-base-300 hover:-translate-y-2 transition-transform duration-300">
-                        <figure class="px-4 pt-4 relative">
-                            <div class="absolute inset-0 bg-gradient-to-t from-base-200 to-transparent z-10"></div>
-                            <videoplayer
-                                video-id="GTX06Ytp9rw"
-                                class="h-48 md:h-64 w-full rounded-box object-cover shadow-lg relative z-20"
-                            />
-                        </figure>
-                        <div class="card-body items-center text-center">
-                            <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">Let's Start a Cult</h3>
-                            <p class="text-sm opacity-80 mb-4">Join our cult as we lead the charge into bringing back Gyrrgy.</p>
-                            <div class="card-actions w-full">
-                                <NuxtLink to="https://open.spotify.com/album/78DdlB9VWlidUqpm3fBOte" target="_blank" class="btn btn-secondary w-full rounded-none">
-                                    Listen Now
-                                </NuxtLink>
+                                <a :href="youtubeWatchUrl(visual.videoId)" target="_blank" class="btn btn-secondary w-full rounded-none">Watch on YouTube</a>
+                                <a v-if="album.spotifyId" :href="spotifyUrl('album', album.spotifyId)" class="link link-secondary mx-auto text-sm">{{ album.name }} on Spotify</a>
                             </div>
                         </div>
                     </div>
@@ -246,7 +214,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                 <div class="max-w-2xl mx-auto bg-base-200 p-8 md:p-12 rounded-2xl border border-primary/30 shadow-2xl box-neon-primary relative overflow-hidden group hover:border-primary transition-colors">
                     <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary via-secondary to-accent group-hover:w-2 transition-all"></div>
                     <h2 class="text-4xl font-black mb-2 uppercase tracking-wide text-center">Join The Cult</h2>
-                    <p class="text-center text-base-content/70 mb-8">Get the latest skits, music drops, and stream schedules before anyone else.</p>
+                    <p class="text-center text-base-content/70 mb-8">Get the latest music drops and stream schedules before anyone else.</p>
                     
                     <div class="relative z-10 w-full">
                         <Contactform />
