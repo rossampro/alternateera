@@ -1,3 +1,5 @@
+// Keep the graph registration in the production client bundle on route changes.
+import { useSchemaOrg } from "#schema-org/app";
 import {
     artistId,
     artistFoundingDate,

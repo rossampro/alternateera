@@ -23,6 +23,7 @@ export default defineNuxtConfig({
         url: siteOrigin,
     },
     schemaOrg: {
+        reactive: true,
         identity: defineOrganization({
             "@type": ["Organization", "MusicGroup"],
             name: artistName,

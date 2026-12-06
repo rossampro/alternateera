@@ -297,6 +297,46 @@ try {
         llms,
         /Spotify album runtime: 40:56\. Displayed track lengths total 40:53/,
     );
+    // bun run test:music --browser also checks hydrated navigation in installed Chrome.
+    if (process.argv.includes("--browser")) {
+        const { chromium } = await import("playwright-core");
+        const browser = await chromium.launch({ channel: "chrome" });
+        try {
+            const page = await browser.newPage();
+            await page.route("**/*", (route) =>
+                new URL(route.request().url()).origin === baseUrl
+                    ? route.continue()
+                    : route.abort(),
+            );
+            await page.goto(baseUrl + musicPagePaths.levelUp);
+            await page.waitForFunction(() => {
+                const root = document.getElementById("__nuxt");
+                return root && "__vue_app__" in root;
+            });
+            const documentTime = await page.evaluate(() => performance.timeOrigin);
+            for (const [path, entity] of [
+                [musicPagePaths.babyTalk, songId],
+                [musicPagePaths.levelUp, albumId],
+            ] as const) {
+                await page.locator(`a[href="${path}"]`).first().click();
+                await page.waitForURL(baseUrl + path);
+                await page.waitForFunction(({ webpage, entity }) => {
+                    const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+                    const nodes: Node[] = Array.from(scripts).flatMap(
+                        script => JSON.parse(script.textContent ?? "{}")["@graph"] ?? [],
+                    );
+                    const pages = nodes.filter(node => node["@type"] === "WebPage");
+                    return pages.length === 1
+                        && pages[0]?.["@id"] === webpage
+                        && pages[0]?.mainEntity?.["@id"] === entity;
+                }, { webpage: `${siteOrigin}${path}#webpage`, entity });
+                assert.equal(await page.evaluate(() => performance.timeOrigin), documentTime);
+            }
+            console.log("Album → recording → album client-side JSON-LD checks passed.");
+        } finally {
+            await browser.close();
+        }
+    }
     console.log(
         "Music SSR, catalog, llms.txt, sitemap, and robots checks passed.",
     );
