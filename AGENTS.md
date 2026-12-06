@@ -3,7 +3,7 @@
 This is the Nuxt 4 website for Alternate Era, an alternative hip-hop project
 and community. It includes music and artist content, recent YouTube videos,
 and a newsletter signup. The Minecraft community SMP is currently paused.
-Production is `https://alternateera.com`; `/store` redirects to Printify.
+Production is `https://www.alternateera.com`; `/store` redirects to Printify.
 
 ## Working in this repo
 

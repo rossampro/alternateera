@@ -1,12 +1,17 @@
 <script setup lang="ts">
+const title = "Independent Alternative Hip-Hop Duo";
+const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.";
+
 useSeoMeta({
-    title: "Alternate Era | Refined Chaos",
-    description: "Alternate Era Entertainment. Skits, Music, Gaming, and pure chaos.",
-    ogTitle: "Alternate Era | Refined Chaos",
-    ogDescription: "Alternate Era Entertainment. Skits, Music, Gaming, and pure chaos.",
+    title,
+    description,
+    ogTitle: `Alternate Era | ${title}`,
+    ogDescription: "Music, animated visuals, comedy skits, and gaming livestreams by Alternate Era.",
 });
 
 const img = useImage();
+const appleMusic = GetSpecificLink("Apple");
+const spotify = GetSpecificLink("Spotify");
 
 const ogImage = computed(() => {
     const imgUrl = img(
@@ -20,8 +25,8 @@ defineOgImage("AeOg", {
 });
 
 defineWebPage({
-    name: "Alternate Era | Refined Chaos",
-    description: "Alternate Era Entertainment. Skits, Music, Gaming, and pure chaos.",
+    name: title,
+    description,
     publisher: {
         "@id": "#identity"
     }
@@ -164,6 +169,16 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                 <div class="text-center mb-16">
                     <h2 class="text-5xl font-black mb-4 uppercase tracking-widest text-secondary text-neon">Music</h2>
                     <p class="text-xl text-base-content/70 max-w-2xl mx-auto">The sonic foundation of the Alternate Era.</p>
+                    <p class="mt-3 text-base-content/80">
+                        Listen to our album <strong>Level Up</strong> on
+                        <a href="https://open.spotify.com/album/2OJfFwVmsZpSboWHkR8Lqe" class="link link-secondary">Spotify</a>
+                        or <a href="https://music.apple.com/us/album/level-up/6829841300" class="link link-secondary">Apple Music</a>.
+                    </p>
+                    <p class="mt-2 text-sm text-base-content/70">
+                        Artist profiles:
+                        <a :href="spotify?.uri" class="link">Spotify</a> ·
+                        <a :href="appleMusic?.uri" class="link">Apple Music</a>
+                    </p>
                 </div>
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="card bg-base-200 shadow-2xl box-neon-secondary group overflow-hidden border border-base-300 hover:-translate-y-2 transition-transform duration-300">
@@ -178,9 +193,10 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                             <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">Sway With Me</h3>
                             <p class="text-sm opacity-80 mb-4">Psychedelic Soundscape, perfect for a late night drive through the desert.</p>
                             <div class="card-actions w-full">
-                                <NuxtLink to="https://youtu.be/JNdUTsWolgE?si=RUWF2xAHWwGJhsqG" target="_blank" class="btn btn-secondary w-full rounded-none">
+                                <NuxtLink to="https://www.youtube.com/watch?v=JNdUTsWolgE" target="_blank" class="btn btn-secondary w-full rounded-none">
                                     Listen Now
                                 </NuxtLink>
+                                <a href="https://open.spotify.com/album/7MRMkcxikhtv7fmKn3jvoe" class="link link-secondary mx-auto text-sm">Sway With Me on Spotify</a>
                             </div>
                         </div>
                     </div>
@@ -197,7 +213,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                             <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">King of the Jungle</h3>
                             <p class="text-sm opacity-80 mb-4">Channel your inner animal with this high energy, in your face track.</p>
                             <div class="card-actions w-full">
-                                <NuxtLink to="https://link.alternateera.com/kingofthejungle" target="_blank" class="btn btn-secondary w-full rounded-none">
+                                <NuxtLink to="https://open.spotify.com/album/5ajHxE6FkBOrljMwm4EhfE" target="_blank" class="btn btn-secondary w-full rounded-none">
                                     Listen Now
                                 </NuxtLink>
                             </div>
@@ -213,10 +229,10 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                             />
                         </figure>
                         <div class="card-body items-center text-center">
-                            <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">Let's Start A Cult</h3>
+                            <h3 class="card-title text-2xl font-bold group-hover:text-secondary transition-colors">Let's Start a Cult</h3>
                             <p class="text-sm opacity-80 mb-4">Join our cult as we lead the charge into bringing back Gyrrgy.</p>
                             <div class="card-actions w-full">
-                                <NuxtLink to="https://link.alternateera.com/letsstartacult" target="_blank" class="btn btn-secondary w-full rounded-none">
+                                <NuxtLink to="https://open.spotify.com/album/78DdlB9VWlidUqpm3fBOte" target="_blank" class="btn btn-secondary w-full rounded-none">
                                     Listen Now
                                 </NuxtLink>
                             </div>

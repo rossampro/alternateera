@@ -18,11 +18,6 @@ useHead({
         },
     ],
 });
-
-useSeoMeta({
-    title: "Alternate Era",
-    description: "Official website for Alternate Era",
-});
 </script>
 <template>
     <div>
