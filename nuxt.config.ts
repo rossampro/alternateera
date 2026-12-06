@@ -3,7 +3,7 @@ import { defineOrganization } from "nuxt-schema-org/schema";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-    devtools: { enabled: true },
+    devtools: { enabled: false },
     ssr: true,
     app: {
         head: {
@@ -35,9 +35,8 @@ export default defineNuxtConfig({
             ogDescription: "Mind-bending Alternative Hip Hop Fusion",
         },
     },
-    ogImage: {
-        debug: true,
-    },
+    aiReady: false,
+    skewProtection: false,
     vite: {
         plugins: [tailwindcss()],
     },
@@ -59,21 +58,22 @@ export default defineNuxtConfig({
 
     compatibilityDate: "2025-02-15",
     routeRules: {
+        "/minecraft": { headers: { "X-Robots-Tag": "noindex" } },
         "/store": { redirect: { to: "https://alternate-era.printify.me/", statusCode: 302 } },
     },
     runtimeConfig: {
-        minecraftApplicationDestination: process.env.MINECRAFT_APPLICATION_DESTINATION,
-        minecraftEmailProvider: process.env.MINECRAFT_EMAIL_PROVIDER,
-        supabaseUrl: process.env.SUPABASE_URL,
-        supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+        minecraftApplicationDestination: process.env.MINECRAFT_APPLICATION_DESTINATION || "",
+        minecraftEmailProvider: process.env.MINECRAFT_EMAIL_PROVIDER || "",
+        supabaseUrl: process.env.SUPABASE_URL || "",
+        supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
         supabaseMinecraftApplicationEmailsTable: process.env.SUPABASE_MINECRAFT_APPLICATION_EMAILS_TABLE || "minecraft_application_emails",
-        mailerliteApiToken: process.env.MAILERLITE_API_TOKEN,
-        mailerliteGroupId: process.env.MAILERLITE_GROUP_ID,
-        discordMinecraftApplicationWebhook: process.env.DISCORD_MINECRAFT_APPLICATION_WEBHOOK,
-        youtubeApiKey: process.env.YOUTUBE_API_KEY,
-        youtubeChannelId: process.env.YOUTUBE_CHANNEL_ID,
+        mailerliteApiToken: process.env.MAILERLITE_API_TOKEN || "",
+        mailerliteGroupId: process.env.MAILERLITE_GROUP_ID || "",
+        discordMinecraftApplicationWebhook: process.env.DISCORD_MINECRAFT_APPLICATION_WEBHOOK || "",
+        youtubeApiKey: process.env.YOUTUBE_API_KEY || "",
+        youtubeChannelId: process.env.YOUTUBE_CHANNEL_ID || "",
         public: {
-            discordInviteUrl: process.env.NUXT_PUBLIC_DISCORD_INVITE_URL,
+            discordInviteUrl: process.env.NUXT_PUBLIC_DISCORD_INVITE_URL || "",
             metapixel: {
                 default: { id: "" },
             },
