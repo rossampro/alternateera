@@ -1,6 +1,6 @@
 # Alternate Era
 
-Alternate Era's public website runs on [Nuxt 4](https://nuxt.com/docs/4.x/getting-started/introduction). Use a Node version supported by `package.json` (Node 24 LTS recommended) and `bun install --frozen-lockfile` to reproduce the committed dependencies.
+Alternate Era's public website runs on [Nuxt 4](https://nuxt.com/docs/4.x/getting-started/introduction). Use Node 26 and `bun install --frozen-lockfile` to reproduce the committed dependencies.
 
 ## Setup
 

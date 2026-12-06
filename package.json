@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+    "node": "26.x"
   },
   "scripts": {
     "build": "nuxt build",
@@ -33,6 +33,7 @@
   "dependencies": {
     "@css-inline/css-inline": "^0.20.2",
     "@nuxt/image": "^2.2.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^1.6.1",
     "satori": "^0.64.3",

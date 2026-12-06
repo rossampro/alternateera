@@ -7,8 +7,8 @@ Production is `https://alternateera.com`; `/store` redirects to Printify.
 
 ## Working in this repo
 
-- Use a Node.js version supported by `package.json` (prefer Node 24 LTS) and
-  Bun. Update the committed `bun.lock` when changing dependencies.
+- Use Node 26 and Bun. Update the committed `bun.lock` when changing
+  dependencies.
 - `bun install --frozen-lockfile` installs dependencies and runs `nuxt prepare`
   via `postinstall`. Use `bun run dev` for local development and `bun run build`
   for a production build. `bun run preview` previews that build.
