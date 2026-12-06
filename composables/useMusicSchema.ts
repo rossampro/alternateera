@@ -37,6 +37,7 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
     const releaseId = entityId(`release-${album.slug}-digital`);
     const artworkId = entityId(`artwork-${album.slug}`);
     const musicBrainzRelease = getMusicBrainzRelease(album);
+    const hasEdition = Boolean(album.upc || musicBrainzRelease);
     const albumUrl = album.pagePath
         ? `${siteOrigin}${album.pagePath}`
         : appleMusicUrl("album", album.appleMusicId);
@@ -63,7 +64,7 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
         ...(album.artworkUrl && { image: reference(artworkId) }),
         genre: album.genre,
         potentialAction: listenActions("album", album),
-        ...(album.upc && { albumRelease: reference(releaseId) }),
+        ...(hasEdition && { albumRelease: reference(releaseId) }),
     };
     const recordings = pageTracks.map((track) => {
         const composition = getTrackComposition(album, track);
@@ -136,7 +137,7 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
                   },
               ]
             : []),
-        ...(album.upc
+        ...(hasEdition
             ? [
                   {
                       "@id": releaseId,
@@ -149,11 +150,11 @@ function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
                       ...(musicBrainzRelease && {
                           sameAs: [musicBrainzRelease.editionUrl],
                       }),
-                      identifier: {
+                      identifier: album.upc ? {
                           "@type": "PropertyValue",
                           propertyID: "UPC",
                           value: album.upc,
-                      },
+                      } : undefined,
                   },
               ]
             : []),

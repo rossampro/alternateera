@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
-import musicBrainz from "../shared/ae-musicbrainz.json";
 import { artistId, artistProfiles, siteOrigin } from "../shared/music-artist";
 import {
     getCatalogAlbum,
@@ -94,28 +93,17 @@ function checkCatalog(nodes: Map<string, Node>, llms: string) {
         assert.equal(node?.datePublished, album.date);
         assert.equal(node?.numTracks, album.tracks.length);
         const mb = getMusicBrainzRelease(album);
-        assert.deepEqual(node?.sameAs, mb ? [mb.groupUrl] : undefined);
-        if (album.upc) {
-            const release = nodes.get(node!.albumRelease!["@id"]);
-            assert.equal(release?.releaseOf?.["@id"], id);
-            assert.equal(release?.identifier?.value, album.upc);
-            assert.equal(release?.duration, album.spotifyDuration);
-            assert.deepEqual(release?.sameAs, mb ? [mb.editionUrl] : undefined);
-            assert.ok(llms.includes(`UPC: ${album.upc}`));
-        }
-        if (mb) {
-            assert.match(
-                mb.groupUrl,
-                /^https:\/\/musicbrainz\.org\/release-group\//,
-            );
-            assert.match(
-                mb.editionUrl,
-                /^https:\/\/musicbrainz\.org\/release\//,
-            );
-            assert.ok(
-                llms.includes(mb.groupUrl) && llms.includes(mb.editionUrl),
-            );
-        }
+        assert.ok(mb, `${album.name}: missing MusicBrainz release`);
+        assert.deepEqual(node?.sameAs, [mb.groupUrl]);
+        const release = nodes.get(node!.albumRelease!["@id"]);
+        assert.equal(release?.releaseOf?.["@id"], id);
+        assert.equal(release?.identifier?.value, album.upc);
+        assert.equal(release?.duration, album.spotifyDuration);
+        assert.deepEqual(release?.sameAs, [mb.editionUrl]);
+        if (album.upc) assert.ok(llms.includes(`UPC: ${album.upc}`));
+        assert.match(mb.groupUrl, /^https:\/\/musicbrainz\.org\/release-group\//);
+        assert.match(mb.editionUrl, /^https:\/\/musicbrainz\.org\/release\//);
+        assert.ok(llms.includes(mb.groupUrl) && llms.includes(mb.editionUrl));
 
         const trackList = node?.track;
         assert.equal(trackList?.["@type"], "ItemList");
@@ -139,17 +127,10 @@ function checkCatalog(nodes: Map<string, Node>, llms: string) {
                 track.explicit ? "Explicit" : undefined,
             );
             const mbRecording = getMusicBrainzRecordingUrl(album, track);
-            assert.deepEqual(
-                recording.sameAs,
-                mbRecording ? [mbRecording] : undefined,
-            );
-            if (mbRecording) {
-                assert.match(
-                    mbRecording,
-                    /^https:\/\/musicbrainz\.org\/recording\//,
-                );
-                assert.ok(llms.includes(mbRecording));
-            }
+            assert.ok(mbRecording, `${album.name}/${track.name}: missing MusicBrainz recording`);
+            assert.deepEqual(recording.sameAs, [mbRecording]);
+            assert.match(mbRecording, /^https:\/\/musicbrainz\.org\/recording\//);
+            assert.ok(llms.includes(mbRecording));
             const credit = getTrackWritingCredit(album, track);
             if (credit) {
                 const composition = nodes.get(recording.recordingOf!["@id"])!;
@@ -285,12 +266,6 @@ try {
 
     const levelUp = getCatalogAlbum("level-up");
     assert.equal(levelUp.tracks.length, 11);
-    assert.deepEqual(
-        levelUp.tracks.map((track) =>
-            getMusicBrainzRecordingUrl(levelUp, track),
-        ),
-        musicBrainz.recordings.map(({ url }) => url),
-    );
     assert.ok(
         levelUp.tracks.every(
             (track, index) => track.explicit === (index !== 5),

@@ -1,32 +1,27 @@
 import { coverSongwriters, founders } from "./music-artist";
 import musicBrainz from "./ae-musicbrainz.json";
 
+const musicBrainzReleases: Readonly<Record<string, {
+    group: string;
+    edition: string;
+    recordings: Readonly<Record<string, string>>;
+}>> = musicBrainz.releases;
+
 export function getMusicBrainzRelease(album: CatalogAlbum) {
-    const { release, release_group: releaseGroup } = musicBrainz;
-    if (
-        album.name === release.title &&
-        album.upc === release.barcode_upc &&
-        album.date === release.date
-    ) {
-        return { groupUrl: releaseGroup.url, editionUrl: release.url };
-    }
+    const release = musicBrainzReleases[album.slug];
+    if (!release) return;
+    return {
+        groupUrl: `https://musicbrainz.org/release-group/${release.group}`,
+        editionUrl: `https://musicbrainz.org/release/${release.edition}`,
+    };
 }
 
 export function getMusicBrainzRecordingUrl(
     album: CatalogAlbum,
     track: CatalogTrack,
 ) {
-    if (!getMusicBrainzRelease(album)) return;
-
-    const position =
-        album.tracks.findIndex((item) => item.slug === track.slug) + 1;
-    const guests = track.featuredArtists
-        ?.map((slug) => featuredArtists[slug].name)
-        .join(", ");
-    const title = guests ? `${track.name} feat ${guests}` : track.name;
-    return musicBrainz.recordings.find(
-        (item) => item.track === position && item.title === title,
-    )?.url;
+    const id = musicBrainzReleases[album.slug]?.recordings[track.slug];
+    if (id) return `https://musicbrainz.org/recording/${id}`;
 }
 
 export const musicPagePaths = {
