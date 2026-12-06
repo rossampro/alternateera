@@ -8,7 +8,9 @@ Ross A.M. (credited as Ross Alexander Martin) is a producer, multi-instrumentali
 
 - [Alternate Era](https://www.alternateera.com/): Official site for the duo's music, videos, and livestreams.
 - [About Alternate Era](https://www.alternateera.com/about): The duo's history and member biographies.
-- [Music](https://www.alternateera.com/#music): Full discography and tracklists, with credits and recording identifiers where available.
+- [Music](https://www.alternateera.com/music): Complete discography and official listening links.
+- [Level Up](https://www.alternateera.com/music/level-up): Official album page with artwork, release information, all 11 tracks, featured artists, and listening links.
+- [Baby Talk](https://www.alternateera.com/music/level-up/baby-talk): Official song page for track nine on Level Up, with duration, ISRC, songwriting credits, and listening links.
 
 ## Discography
 

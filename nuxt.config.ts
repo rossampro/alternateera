@@ -1,6 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineOrganization } from "nuxt-schema-org/schema";
-import { siteOrigin } from "./shared/music-artist";
+import { artistName, siteOrigin } from "./shared/music-artist";
+import { musicPagePaths } from "./shared/music-catalog";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -18,13 +19,13 @@ export default defineNuxtConfig({
     },
     css: ["~/assets/app.css"],
     site: {
-        name: "Alternate Era",
+        name: artistName,
         url: siteOrigin,
     },
     schemaOrg: {
         identity: defineOrganization({
             "@type": ["Organization", "MusicGroup"],
-            name: "Alternate Era",
+            name: artistName,
             logo: "/alteralogotransparent.png",
         }),
     },
@@ -56,7 +57,14 @@ export default defineNuxtConfig({
                     "PerplexityBot",
                     "Perplexity-User",
                 ],
-                allow: ["/$", "/about$", "/llms.txt$", "/robots.txt$", "/sitemap.xml$"],
+                allow: [
+                    "/$",
+                    "/about$",
+                    ...Object.values(musicPagePaths).map((path) => `${path}$`),
+                    "/llms.txt$",
+                    "/robots.txt$",
+                    "/sitemap.xml$",
+                ],
                 // A literal "/" here makes Nuxt Robots mark the entire group noindex.
                 disallow: ["/*"],
             },

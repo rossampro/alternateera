@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { musicPagePaths } from "../shared/music-catalog";
+
 const title = "Independent Alternative Hip-Hop Duo";
 const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.";
 
@@ -60,7 +62,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     </p>
                     <div class="flex flex-wrap justify-center gap-4 mb-10">
                         <a href="#skits" class="btn btn-outline border-primary text-primary-content hover:bg-primary hover:text-base-100 box-neon-primary rounded-none border-2">Skits</a>
-                        <a href="#music" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">Music</a>
+                        <NuxtLink :to="musicPagePaths.discography" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">Music</NuxtLink>
                         <a href="#gaming" class="btn btn-outline border-accent text-accent-content hover:bg-accent hover:text-base-100 box-neon-accent rounded-none border-2">Gaming</a>
                         <a href="/about" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">About</a>
                         <a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer" class="btn btn-outline border-primary text-primary-content hover:bg-primary hover:text-base-100 box-neon-primary rounded-none border-2">Store</a>
@@ -164,7 +166,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     <h2 class="text-5xl font-black mb-4 uppercase tracking-widest text-secondary text-neon">Music</h2>
                     <p class="text-xl text-base-content/70 max-w-2xl mx-auto">The sonic foundation of the Alternate Era.</p>
                     <p class="mt-3 text-base-content/80">
-                        Listen to our album <strong>Level Up</strong> on
+                        Listen to our album <NuxtLink :to="musicPagePaths.levelUp" class="link link-secondary font-bold">Level Up</NuxtLink> on
                         <a href="https://open.spotify.com/album/2OJfFwVmsZpSboWHkR8Lqe" class="link link-secondary">Spotify</a>
                         or <a href="https://music.apple.com/us/album/level-up/6829841300" class="link link-secondary">Apple Music</a>.
                     </p>
@@ -234,6 +236,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     </div>
                 </div>
                 <Musiccatalog />
+                <NuxtLink :to="musicPagePaths.discography" class="link link-secondary mt-4 inline-block">Explore the discography</NuxtLink>
             </div>
         </section>
 

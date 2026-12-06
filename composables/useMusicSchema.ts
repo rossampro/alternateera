@@ -1,5 +1,6 @@
 import {
     artistId,
+    artistName,
     coverSongwriters,
     founders,
     siteOrigin,
@@ -8,8 +9,9 @@ import {
     appleMusicUrl,
     deezerUrl,
     featuredArtists,
+    getTrackComposition,
     musicCatalog,
-    spotifyUrl,
+    musicListeningLinks,
     type CatalogAlbum,
     type CatalogTrack,
 } from "../shared/music-catalog";
@@ -28,10 +30,14 @@ const trackId = (album: CatalogAlbum, track: CatalogTrack) =>
 const sanDiego = { "@type": "City", name: "San Diego, California" };
 const manhattan = { "@type": "Place", name: "Manhattan, New York" };
 
-function catalogNodes(album: CatalogAlbum) {
+function catalogNodes(album: CatalogAlbum, selectedTrack?: CatalogTrack) {
     const albumReference = reference(albumId(album));
     const releaseId = entityId(`release-${album.slug}-digital`);
-    const albumUrl = appleMusicUrl("album", album.appleMusicId);
+    const artworkId = entityId(`artwork-${album.slug}`);
+    const albumUrl = album.pagePath
+        ? `${siteOrigin}${album.pagePath}`
+        : appleMusicUrl("album", album.appleMusicId);
+    const pageTracks = selectedTrack ? [selectedTrack] : album.tracks;
     const tracklist = {
         "@type": "ItemList",
         itemListElement: album.tracks.map((track, index) => ({
@@ -48,13 +54,15 @@ function catalogNodes(album: CatalogAlbum) {
         albumReleaseType: `https://schema.org/${album.format}`,
         datePublished: album.date,
         numTracks: album.tracks.length,
-        track: tracklist,
+        ...(!selectedTrack && { track: tracklist }),
         url: albumUrl,
-        potentialAction: listenActions(albumUrl, "album", album),
+        ...(album.artworkUrl && { image: reference(artworkId) }),
+        genre: album.genre,
+        potentialAction: listenActions("album", album),
         ...(album.upc && { albumRelease: reference(releaseId) }),
     };
-    const recordings = album.tracks.map((track) => {
-        const url = appleMusicUrl("song", track.appleMusicId);
+    const recordings = pageTracks.map((track) => {
+        const composition = getTrackComposition(album, track);
         return {
             "@id": trackId(album, track),
             "@type": "MusicRecording",
@@ -68,28 +76,29 @@ function catalogNodes(album: CatalogAlbum) {
             inAlbum: albumReference,
             duration: track.duration,
             isrcCode: track.isrc,
-            url,
-            potentialAction: listenActions(url, "track", track),
-            ...((track.writingCredit || track.compositionSlug) && {
+            url: track.pagePath
+                ? `${siteOrigin}${track.pagePath}`
+                : appleMusicUrl("song", track.appleMusicId),
+            potentialAction: listenActions("track", track),
+            ...(composition && {
                 recordingOf: reference(
-                    entityId(
-                        `composition-${album.slug}-${track.compositionSlug ?? track.slug}`,
-                    ),
+                    entityId(`composition-${album.slug}-${composition.slug}`),
                 ),
             }),
         };
     });
-    const compositions = album.tracks
-        .filter((track) => track.writingCredit)
-        .map((track) => {
-            const recordingRefs = album.tracks
-                .filter(
-                    (recording) =>
-                        recording === track ||
-                        recording.compositionSlug === track.slug,
-                )
-                .map((recording) => reference(trackId(album, recording)));
-            return {
+    const compositions = album.tracks.flatMap((track) => {
+        if (!track.writingCredit) return [];
+        const recordingRefs = pageTracks
+            .filter(
+                (recording) =>
+                    recording === track ||
+                    recording.compositionSlug === track.slug,
+            )
+            .map((recording) => reference(trackId(album, recording)));
+        if (!recordingRefs.length) return [];
+        return [
+            {
                 "@id": entityId(`composition-${album.slug}-${track.slug}`),
                 "@type": "MusicComposition",
                 name: track.name,
@@ -105,10 +114,21 @@ function catalogNodes(album: CatalogAlbum) {
                                         name,
                                     })),
                       }),
-            };
-        });
+            },
+        ];
+    });
     return [
         albumNode,
+        ...(album.artworkUrl
+            ? [
+                  {
+                      "@id": artworkId,
+                      "@type": "ImageObject",
+                      name: `${album.name} cover artwork`,
+                      contentUrl: album.artworkUrl,
+                  },
+              ]
+            : []),
         ...(album.upc
             ? [
                   {
@@ -132,19 +152,33 @@ function catalogNodes(album: CatalogAlbum) {
 }
 
 function listenActions(
-    appleUrl: string,
     type: "album" | "track",
-    item: { spotifyId?: string; deezerId?: string },
+    item: CatalogAlbum | CatalogTrack,
 ) {
-    const targets = [appleUrl];
-    if (item.spotifyId) targets.push(spotifyUrl(type, item.spotifyId));
-    if (item.deezerId) targets.push(deezerUrl(type, item.deezerId));
-    return targets.map((target) => ({ "@type": "ListenAction", target }));
+    return musicListeningLinks(type, item).map(({ url }) => ({
+        "@type": "ListenAction",
+        target: url,
+    }));
 }
 
+type MusicSchemaOptions =
+    | { includeCatalog?: boolean; album?: never; track?: never }
+    | { includeCatalog?: never; album: CatalogAlbum; track?: CatalogTrack };
+
 export function useMusicSchema({
-    includeCatalog = false,
-}: { includeCatalog?: boolean } = {}) {
+    includeCatalog,
+    album,
+    track,
+}: MusicSchemaOptions = {}) {
+    const albums = album ? [album] : includeCatalog ? musicCatalog : [];
+    const guestSlugs = new Set(
+        (track ? [track] : albums.flatMap((release) => release.tracks)).flatMap(
+            (recording) => recording.featuredArtists ?? [],
+        ),
+    );
+    const mainEntity = album
+        ? reference(track ? trackId(album, track) : albumId(album))
+        : artist;
     const sameAs = GetSocialLinks()
         .filter((link) =>
             [
@@ -160,11 +194,11 @@ export function useMusicSchema({
     sameAs.push(deezerUrl("artist", "14839079"));
 
     useSchemaOrg([
-        defineWebPage({ about: artist, mainEntity: artist }),
+        defineWebPage({ about: mainEntity, mainEntity }),
         {
             ...artist,
             "@type": ["Organization", "MusicGroup"],
-            name: "Alternate Era",
+            name: artistName,
             url: `${siteOrigin}/`,
             sameAs,
             foundingDate: "2018-01",
@@ -178,8 +212,8 @@ export function useMusicSchema({
             ],
             founder: members,
             member: members,
-            ...(includeCatalog && {
-                album: musicCatalog.map((album) => reference(albumId(album))),
+            ...(albums.length && {
+                album: albums.map((release) => reference(albumId(release))),
             }),
         },
         ...founders.map((member, index) => ({
@@ -192,16 +226,12 @@ export function useMusicSchema({
             memberOf: artist,
             ...("profile" in member && { sameAs: [member.profile] }),
         })),
-        ...(includeCatalog
-            ? [
-                  ...Object.entries(featuredArtists).map(([slug, guest]) => ({
-                      "@id": entityId(`person-${slug}`),
-                      "@type": "Person",
-                      name: guest.name,
-                      url: deezerUrl("artist", guest.deezerId),
-                  })),
-                  ...musicCatalog.flatMap(catalogNodes),
-              ]
-            : []),
+        ...Array.from(guestSlugs, (slug) => ({
+            "@id": entityId(`person-${slug}`),
+            "@type": "Person",
+            name: featuredArtists[slug].name,
+            url: deezerUrl("artist", featuredArtists[slug].deezerId),
+        })),
+        ...albums.flatMap((release) => catalogNodes(release, track)),
     ]);
 }

@@ -1,4 +1,5 @@
 export const siteOrigin = "https://www.alternateera.com";
+export const artistName = "Alternate Era";
 export const artistId = `${siteOrigin}/#identity`;
 
 export const founders = [

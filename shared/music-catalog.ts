@@ -1,3 +1,11 @@
+import { coverSongwriters, founders } from "./music-artist";
+
+export const musicPagePaths = {
+    discography: "/music",
+    levelUp: "/music/level-up",
+    babyTalk: "/music/level-up/baby-talk",
+} as const;
+
 export interface CatalogTrack {
     slug: string;
     name: string;
@@ -7,6 +15,8 @@ export interface CatalogTrack {
     deezerId?: string;
     isrc?: string;
     featuredArtists?: readonly FeaturedArtistId[];
+    pagePath?: `/music/${string}`;
+    explicit?: boolean;
     compositionSlug?: string;
     writingCredit?:
         | "duo-composers"
@@ -23,6 +33,9 @@ export interface CatalogAlbum {
     spotifyId?: string;
     deezerId?: string;
     upc?: string;
+    pagePath?: `/music/${string}`;
+    artworkUrl?: string;
+    genre?: string;
     tracks: readonly CatalogTrack[];
 }
 
@@ -36,7 +49,9 @@ export const featuredArtists = {
 type FeaturedArtistId = keyof typeof featuredArtists;
 
 // Public projection of the supplied ae-catalog.json; omit distributor account fields and ownership splits.
-// Gaps filled from Apple Music (artist 1387195090) and Deezer (artist 14839079).
+// Each writing credit is verified on the corresponding Apple Music song's
+// Composition & Lyrics section; no album-wide songwriting defaults.
+// Public DSP metadata also comes from Apple Music and Deezer (artists 1387195090 and 14839079).
 // Before changing a published slug, preserve its existing graph identifier.
 export const musicCatalog: readonly CatalogAlbum[] = [
     {
@@ -48,6 +63,10 @@ export const musicCatalog: readonly CatalogAlbum[] = [
         spotifyId: "2OJfFwVmsZpSboWHkR8Lqe",
         deezerId: "1136881511",
         upc: "194171179341",
+        pagePath: musicPagePaths.levelUp,
+        artworkUrl:
+            "https://cdn-images.dzcdn.net/images/cover/a1553364e96f1f860271d12838381fb5/1000x1000-000000-80-0-0.jpg",
+        genre: "Alternative hip-hop",
         tracks: [
             {
                 slug: "level-up",
@@ -140,6 +159,8 @@ export const musicCatalog: readonly CatalogAlbum[] = [
                 duration: "PT1M55.636372S",
                 deezerId: "4386570161",
                 isrc: "USY282626356",
+                pagePath: musicPagePaths.babyTalk,
+                explicit: true,
                 writingCredit: "duo-composers",
             },
             {
@@ -475,3 +496,88 @@ export const deezerUrl = (type: "artist" | "album" | "track", id: string) =>
 
 export const spotifyUrl = (type: "album" | "track", id: string) =>
     `https://open.spotify.com/${type}/${id}`;
+
+export const releaseFormats: Record<CatalogAlbum["format"], string> = {
+    AlbumRelease: "Album",
+    EPRelease: "EP",
+    SingleRelease: "Single",
+};
+
+export function getCatalogAlbum(slug: string) {
+    const album = musicCatalog.find((release) => release.slug === slug);
+    if (!album) throw new Error(`Unknown catalog release: ${slug}`);
+    return album;
+}
+
+export function getCatalogTrack(album: CatalogAlbum, slug: string) {
+    const position = album.tracks.findIndex((track) => track.slug === slug) + 1;
+    const track = album.tracks[position - 1];
+    if (!track) throw new Error(`Unknown catalog track: ${album.slug}/${slug}`);
+    return { track, position };
+}
+
+export interface MusicListeningLink {
+    service: "Spotify" | "Apple Music" | "Deezer";
+    url: string;
+}
+
+export function musicListeningLinks(
+    type: "album" | "track",
+    item: Pick<CatalogAlbum, "appleMusicId" | "spotifyId" | "deezerId">,
+) {
+    const links: MusicListeningLink[] = [];
+    if (item.spotifyId)
+        links.push({
+            service: "Spotify",
+            url: spotifyUrl(type, item.spotifyId),
+        });
+    links.push({
+        service: "Apple Music",
+        url: appleMusicUrl(
+            type === "album" ? "album" : "song",
+            item.appleMusicId,
+        ),
+    });
+    if (item.deezerId)
+        links.push({ service: "Deezer", url: deezerUrl(type, item.deezerId) });
+    return links;
+}
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+});
+
+export function formatMusicDate(date: CatalogAlbum["date"]) {
+    return dateFormat.format(new Date(date));
+}
+
+export function formatTrackDuration(duration: CatalogTrack["duration"]) {
+    const [, minutes = "0", seconds = "0"] =
+        /^PT(?:(\d+)M)?(?:(\d+)(?:\.\d+)?S)?$/.exec(duration) ?? [];
+    return `${minutes}:${seconds.padStart(2, "0")}`;
+}
+
+export function getTrackComposition(album: CatalogAlbum, track: CatalogTrack) {
+    const source = track.compositionSlug
+        ? album.tracks.find(
+              (original) => original.slug === track.compositionSlug,
+          )
+        : track;
+    return source?.writingCredit ? source : undefined;
+}
+
+export function getTrackWritingCredit(
+    album: CatalogAlbum,
+    track: CatalogTrack,
+) {
+    const credit = getTrackComposition(album, track)?.writingCredit;
+    if (!credit) return;
+    return {
+        label: credit === "duo-composers" ? "Composers" : "Songwriters",
+        names:
+            credit === "gangstas-paradise-songwriters"
+                ? coverSongwriters
+                : founders.map((member) => member.creditName),
+    };
+}

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { musicPagePaths } from "../shared/music-catalog";
+</script>
+
 <template>
     <div class="min-h-screen flex flex-col font-sans selection:bg-primary selection:text-base-100">
         <!-- Navbar -->
@@ -11,7 +15,7 @@
                         <li><a href="/">Home</a></li>
                         <li><a href="/about">About</a></li>
                         <li><a href="/#skits">Skits</a></li>
-                        <li><a href="/#music">Music</a></li>
+                        <li><NuxtLink :to="musicPagePaths.discography">Music</NuxtLink></li>
                         <li><a href="/#gaming">Gaming</a></li>
                         <li><a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer">Store</a></li>
                         <li><a href="/#contact">Contact</a></li>
@@ -26,7 +30,7 @@
                     <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
                     <li><a href="/about" class="hover:text-primary transition-colors">About</a></li>
                     <li><a href="/#skits" class="hover:text-primary transition-colors">Skits</a></li>
-                    <li><a href="/#music" class="hover:text-secondary transition-colors">Music</a></li>
+                    <li><NuxtLink :to="musicPagePaths.discography" class="hover:text-secondary transition-colors">Music</NuxtLink></li>
                     <li><a href="/#gaming" class="hover:text-accent transition-colors">Gaming</a></li>
                     <li><a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Store</a></li>
                     <li><a href="/#contact" class="btn btn-primary btn-sm ml-4 shadow-[0_0_15px_var(--color-primary)]">Follow Us</a></li>
