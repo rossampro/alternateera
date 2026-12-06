@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { musicPagePaths } from "../shared/music-catalog";
+
 const title = "Independent Alternative Hip-Hop Duo";
 const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.";
 
@@ -24,13 +26,7 @@ defineOgImage("AeOg", {
     image: ogImage.value,
 });
 
-defineWebPage({
-    name: title,
-    description,
-    publisher: {
-        "@id": "#identity"
-    }
-});
+useMusicSchema({ includeCatalog: true });
 
 const bgImg = computed(() => {
     const imgUrl = img(
@@ -66,7 +62,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     </p>
                     <div class="flex flex-wrap justify-center gap-4 mb-10">
                         <a href="#skits" class="btn btn-outline border-primary text-primary-content hover:bg-primary hover:text-base-100 box-neon-primary rounded-none border-2">Skits</a>
-                        <a href="#music" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">Music</a>
+                        <NuxtLink :to="musicPagePaths.discography" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">Music</NuxtLink>
                         <a href="#gaming" class="btn btn-outline border-accent text-accent-content hover:bg-accent hover:text-base-100 box-neon-accent rounded-none border-2">Gaming</a>
                         <a href="/about" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">About</a>
                         <a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer" class="btn btn-outline border-primary text-primary-content hover:bg-primary hover:text-base-100 box-neon-primary rounded-none border-2">Store</a>
@@ -102,7 +98,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                         </div>
                     </div>
                     <div class="flex-1 w-full">
-                        <div v-if="youtubeData?.videos && youtubeData.videos.length > 0" class="aspect-video bg-base-100/50 backdrop-blur rounded-box border border-accent/50 box-neon shadow-2xl overflow-hidden group">
+                        <div v-if="youtubeData && 'videos' in youtubeData && youtubeData.videos[0]" class="aspect-video bg-base-100/50 backdrop-blur rounded-box border border-accent/50 box-neon shadow-2xl overflow-hidden group">
                            <videoplayer :video-id="youtubeData.videos[0].id" class="w-full h-full object-cover" />
                         </div>
                         <div v-else class="aspect-video bg-base-100/50 backdrop-blur rounded-box border border-accent/50 box-neon shadow-2xl flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
@@ -124,7 +120,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     <p class="text-xl text-base-content/70 max-w-2xl mx-auto">Unfiltered comedy, short films, and absolute madness.</p>
                 </div>
                 
-                <div v-if="youtubeShortsData?.videos && youtubeShortsData.videos.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div v-if="youtubeShortsData && 'videos' in youtubeShortsData && youtubeShortsData.videos.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div v-for="(video, index) in youtubeShortsData.videos" :key="video.id" class="card bg-base-100 shadow-2xl overflow-hidden box-neon hover:scale-[1.02] transition-transform duration-300 border border-base-300">
                         <div class="aspect-video bg-neutral flex items-center justify-center relative group">
                             <div :class="['absolute inset-0 transition-colors z-10 pointer-events-none group-hover:bg-transparent', index % 2 === 0 ? 'bg-primary/20' : 'bg-secondary/20']"></div>
@@ -170,7 +166,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     <h2 class="text-5xl font-black mb-4 uppercase tracking-widest text-secondary text-neon">Music</h2>
                     <p class="text-xl text-base-content/70 max-w-2xl mx-auto">The sonic foundation of the Alternate Era.</p>
                     <p class="mt-3 text-base-content/80">
-                        Listen to our album <strong>Level Up</strong> on
+                        Listen to our album <NuxtLink :to="musicPagePaths.levelUp" class="link link-secondary font-bold">Level Up</NuxtLink> on
                         <a href="https://open.spotify.com/album/2OJfFwVmsZpSboWHkR8Lqe" class="link link-secondary">Spotify</a>
                         or <a href="https://music.apple.com/us/album/level-up/6829841300" class="link link-secondary">Apple Music</a>.
                     </p>
@@ -239,6 +235,8 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                         </div>
                     </div>
                 </div>
+                <Musiccatalog />
+                <NuxtLink :to="musicPagePaths.discography" class="link link-secondary mt-4 inline-block">Explore the discography</NuxtLink>
             </div>
         </section>
 

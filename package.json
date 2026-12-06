@@ -10,6 +10,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "test:music": "bun scripts/check-music-ssr.ts",
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
@@ -20,11 +21,13 @@
     "@nuxtjs/seo": "6.1.0",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "26",
     "@types/youtube": "^0.1.2",
     "@unhead/vue": "^3.5.5",
     "daisyui": "^5.8.3",
     "nuxt": "^4.7.1",
     "nuxt-meta-pixel": "2.0.2",
+    "playwright-core": "1.58.2",
     "prettier": "3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.4",
     "vue": "^3.5.47",

@@ -1,3 +1,4 @@
+/// <reference lib="dom.asynciterable" />
 import { Buffer } from "node:buffer";
 import type { H3Event } from "h3";
 
@@ -14,7 +15,7 @@ export async function readSubmission(event: H3Event, maxBytes: number): Promise<
 
     const chunks: Buffer[] = [];
     let size = 0;
-    const stream = event.web?.request.body?.values({ preventCancel: true })
+    const stream = event.web?.request?.body?.values({ preventCancel: true })
         ?? event.node.req.iterator({ destroyOnReturn: false });
     for await (const chunk of stream) {
         const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);

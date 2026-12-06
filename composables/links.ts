@@ -1,3 +1,5 @@
+import { artistProfiles } from "../shared/music-artist";
+
 class Link {
     name: string;
     uri: string;
@@ -13,30 +15,30 @@ class Link {
 const links: Link[] = [
     new Link(
         "Apple",
-        "https://music.apple.com/us/artist/alternate-era/1387195090",
+        artistProfiles["Apple Music"],
         "simple-icons:applemusic",
     ),
     new Link(
         "Spotify",
-        "https://open.spotify.com/artist/6cMj7gCifUnUqsc6QJn2Y8",
+        artistProfiles.Spotify,
         "simple-icons:spotify",
     ),
     new Link(
         "Instagram",
-        "https://www.instagram.com/alternateera",
+        artistProfiles.Instagram,
         "simple-icons:instagram",
     ),
     new Link("X",
-        "https://x.com/AlternateEra",
+        artistProfiles.X,
         "simple-icons:x"),
     new Link(
         "Youtube",
-        "https://youtube.com/@alternateeraofficial",
+        artistProfiles.YouTube,
         "simple-icons:youtube",
     ),
     new Link(
         "TikTok",
-        "https://www.tiktok.com/@alternateera",
+        artistProfiles.TikTok,
         "simple-icons:tiktok",
     ),
     new Link(

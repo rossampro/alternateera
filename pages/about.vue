@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { artistMusicBrainzUrl } from "../shared/music-artist";
+import { formatMusicDate, getCatalogAlbum, getCatalogTrack, musicPagePaths } from "../shared/music-catalog";
+
+const levelUp = getCatalogAlbum("level-up");
+const { track: babyTalk, position: babyTalkPosition } = getCatalogTrack(levelUp, "baby-talk");
+
 useSeoMeta({
     title: "About Us",
     description: "Meet Ross A.M. and C-Lock the Watchman, the founders of independent alternative hip-hop duo and multimedia creator collective Alternate Era.",
     ogTitle: "About Us | Alternate Era",
     ogDescription: "Learn about the founders and the story of Alternate Era.",
 });
+useMusicSchema();
 
 const img = useImage();
 
@@ -44,10 +51,10 @@ const clockImg = computed(() => {
                     </p>
                     <div class="text-left text-lg md:text-xl space-y-6 text-base-content/90 font-medium">
                         <p>
-                            Ross A.M. and C-Lock the Watchman founded Alternate Era in 2018. We're an independent alternative hip-hop duo and multimedia creator collective. Our music blends hip-hop with alternative rock, psychedelic textures, and electronic production.
+                            Ross A.M. and C-Lock the Watchman founded Alternate Era in the San Diego area in January 2018. We're an independent alternative hip-hop duo and multimedia creator collective based in San Diego, California, and Manhattan, New York. Our music blends hip-hop with alternative rock, psychedelic textures, and electronic production.
                         </p>
                         <p>
-                            Our releases include the EPs <em>Ascension</em> (2018) and <em>Trips on the Space-Whip</em> (2019), the single “Sway With Me” (2025), and the album <a href="https://open.spotify.com/album/2OJfFwVmsZpSboWHkR8Lqe" class="link link-secondary"><em>Level Up</em></a>, released November 23, 2026. “Baby Talk” is <a href="https://open.spotify.com/track/7E6x9RhPTr2GZNBDaR8gOT" class="link link-secondary">track nine</a> on the album.
+                            Our releases include the EPs <em>Ascension</em> (2018) and <em>Trips on the Space-Whip</em> (2019), the single “Sway With Me” (2025), and the album <NuxtLink :to="musicPagePaths.levelUp" class="link link-secondary"><em>{{ levelUp.name }}</em></NuxtLink>, released <time :datetime="levelUp.date">{{ formatMusicDate(levelUp.date) }}</time>. <NuxtLink :to="musicPagePaths.babyTalk" class="link link-secondary">“{{ babyTalk.name }}”</NuxtLink> is track {{ babyTalkPosition }} on the album.
                         </p>
                         <p>
                             The transition to YouTube streaming was a natural shift. Super Smash Bros was always a core tenet of Ross and C-Lock's friendship together, and bringing that dynamic online expanded what we do into a broader entertainment space.
@@ -55,6 +62,7 @@ const clockImg = computed(() => {
                         <p>
                             As Alternate Era continues to grow, we continue to push the boundaries of what we can do. From music to skits to gaming, we are always looking for new ways to entertain our audience.
                         </p>
+                        <p><a :href="artistMusicBrainzUrl" class="link link-secondary">Alternate Era on MusicBrainz</a></p>
                     </div>
                 </div>
                 <div class="mt-12 animate-bounce">

@@ -1,0 +1,108 @@
+{
+    "artist": {
+        "name": "Alternate Era",
+        "mbid": "9763d482-8f92-410a-81da-f716eee8ed37",
+        "url": "https://musicbrainz.org/artist/9763d482-8f92-410a-81da-f716eee8ed37"
+    },
+    "releases": {
+        "level-up": {
+            "group": "f83da75d-9297-42ec-970d-bbf7c8b6d1e2",
+            "edition": "b2fd572a-97d9-4f58-b864-d25699947e4b",
+            "recordings": {
+                "level-up": "5d20592d-e3d7-41db-ae4e-9f44863ec415",
+                "nwo": "54fb2e3a-35c4-499f-9873-7c1677263b86",
+                "npc": "531f3333-c519-4190-8290-8a99c2a46418",
+                "fade-away": "67a493c1-1161-4937-ad14-6c41add1c3eb",
+                "is-this-what-it-means-to-be-free": "251409be-ab6a-4694-a493-ea1476078ad2",
+                "thank-you-for-loving-us": "5bf320ec-2bb8-4a6a-b85a-cceeeb42e94e",
+                "perseverance": "a1467f6f-afec-4850-bf9c-c9444dd5de3d",
+                "gangstas-paradise": "65449031-ee89-4dfc-aaac-27687ffc97e3",
+                "baby-talk": "b78a917a-b6f1-45c2-a114-5615eeed2bf9",
+                "fairy-land": "40fc3782-7147-454e-b1f4-e79e7fe38317",
+                "truly-real": "bfb0c015-742a-4c36-8939-ce37ebfb5f44"
+            }
+        },
+        "a-very-alternate-era-christmas": {
+            "group": "b6c1cc52-90c6-4080-8c82-1be2a74c0e2a",
+            "edition": "a312cf32-3e31-4610-afbc-15db2d370f14",
+            "recordings": {
+                "part-1": "6a5e8341-083f-4f78-93c9-d71dad633499",
+                "part-2": "3c21ba06-6dbe-4d86-8dd1-3421ce1a557d",
+                "part-3": "c6b95cf4-0647-4562-81bc-7c3d96e610b5"
+            }
+        },
+        "sway-with-me": {
+            "group": "0d5e7dd8-41e3-4f81-89bf-89d2188e00ff",
+            "edition": "7ec4363c-7fd5-45f3-a0cc-a6865416ff38",
+            "recordings": {
+                "sway-with-me": "e2ad50f3-a59f-4dfe-9940-9969c7377387",
+                "sway-with-me-clean": "bc02d012-0012-4c03-b1d1-ff91e78a5a5e",
+                "sway-with-me-instrumental": "7f9cb3f2-3e78-4cbb-ad6e-d79a399798c5"
+            }
+        },
+        "king-of-the-jungle": {
+            "group": "4cc77c34-c60b-4f64-9e03-bc0826ae4166",
+            "edition": "9a907358-8835-4d34-8005-65ca4fd32f2a",
+            "recordings": {
+                "king-of-the-jungle": "2258ea8d-b7ba-47c0-84c8-aad8648bd8b8"
+            }
+        },
+        "what-can-i-say": {
+            "group": "9593f5c4-a28d-46ef-a67c-464e44488cd3",
+            "edition": "a610b6ee-95f0-4f75-8e54-8fdee19badd0",
+            "recordings": {
+                "what-can-i-say": "2492eeb2-2f62-490d-ac27-a724b3a1b3a8"
+            }
+        },
+        "lets-start-a-cult": {
+            "group": "6fad1911-3dc4-4fdf-9c95-7bcaf16b55e6",
+            "edition": "ac931c66-b73d-49e2-8e43-f3243ea45ffd",
+            "recordings": {
+                "lets-start-a-cult": "faede2cc-e8e4-4909-8961-52f44d4118ed"
+            }
+        },
+        "realm-of-nowhere": {
+            "group": "c3217f0d-2be9-42e7-9b09-eec8dd6e384f",
+            "edition": "142320e4-eb19-4466-9639-ef0cc30cd67e",
+            "recordings": {
+                "realm-of-nowhere": "0577f697-e50f-42df-82ea-fe4167ce7f0f"
+            }
+        },
+        "area-51": {
+            "group": "761405d7-6fd0-49f8-abf3-9e81c315d5fe",
+            "edition": "94555f7a-a06c-4152-9433-414de00e293f",
+            "recordings": {
+                "area-51": "a210a696-dfda-4c50-9886-46d1777ae5ac"
+            }
+        },
+        "trips-on-the-space-whip": {
+            "group": "89994534-0705-4707-8f4d-753a6ffb7490",
+            "edition": "d5e11f60-847b-4142-a4bb-ec58f22d1a1e",
+            "recordings": {
+                "driving-to-groovetown": "1223547a-dc10-4677-bb1b-4cbad66fb79e",
+                "snakes-abyss": "7c9836cb-36f7-4cad-ae82-7877f2aaf884",
+                "entropy": "b0d7720e-53ec-4d9b-8867-7db07ec55dae",
+                "cheedys-greedy-odyssey": "11790ca1-dc2f-44e6-b28b-aef1db373c71",
+                "bad-times-five": "1c911d4f-0688-4ea8-a9a6-b7422bb0ae5a"
+            }
+        },
+        "ascension": {
+            "group": "ce08dec0-915e-4480-82a3-e54d66a0502e",
+            "edition": "670cb3ba-9e1d-4ff3-933d-142443ce3785",
+            "recordings": {
+                "picture-it": "6a00891f-dff9-4b61-8c7f-1f8d807306fa",
+                "i-cant-stop": "c2fe9665-e67f-42f8-9941-527e151d303c",
+                "falling-down": "bbf8c501-feec-46cf-93d5-bbdc6b4ec4e9",
+                "burning-trial": "92bb79cc-e9bd-40dc-ba0b-d149248fe972",
+                "ascension": "1ae96447-c6e2-49c4-bc37-6dda29ede51d"
+            }
+        },
+        "the-kong": {
+            "group": "5b7abab7-82e0-4a41-8db9-7583b245ebd9",
+            "edition": "8cca47d0-9ee2-4421-81e8-b060776ce24a",
+            "recordings": {
+                "the-kong": "acfc597a-858d-44cd-a4e9-3c5a103932a0"
+            }
+        }
+    }
+}

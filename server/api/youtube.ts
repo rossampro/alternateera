@@ -1,4 +1,5 @@
 import { defineEventHandler, setHeader } from 'h3'
+import type { YouTubeSnippet } from '../utils/youtube'
 
 export default defineEventHandler(async (event) => {
     const config = useRuntimeConfig(event)
@@ -22,14 +23,14 @@ export default defineEventHandler(async (event) => {
             throw new Error(`YouTube API error: ${response.status}`)
         }
 
-        const data = await response.json()
+        const data: {
+            items?: { id: { kind: string; videoId: string }; snippet: YouTubeSnippet }[]
+        } = await response.json()
         
         // Filter out non-video items (like playlists or channels) and map to a clean format
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const videos = data.items
-            ?.filter((item: any) => item.id.kind === 'youtube#video')
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            .map((item: any) => ({
+            ?.filter(item => item.id.kind === 'youtube#video')
+            .map(item => ({
                 id: item.id.videoId,
                 title: item.snippet.title,
                 description: item.snippet.description,
