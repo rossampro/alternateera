@@ -475,6 +475,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
         format: "EPRelease",
         date: "2018-09-28",
         appleMusicId: "1438976701",
+        upc: "193428059740",
         tracks: [
             {
                 slug: "picture-it",
@@ -519,6 +520,7 @@ export const musicCatalog: readonly CatalogAlbum[] = [
         format: "SingleRelease",
         date: "2018-05-16",
         appleMusicId: "1387195089",
+        upc: "192914354406",
         tracks: [
             {
                 slug: "the-kong",
