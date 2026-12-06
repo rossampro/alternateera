@@ -7,7 +7,6 @@ useHead({
         "data-theme": "cosmicVoid",
         class: "dark"
     },
-    link: [{ rel: "describedby", href: "/llms.txt" }],
     meta: [
         {
             name: "description",

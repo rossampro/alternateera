@@ -1,8 +1,11 @@
 <script setup lang="ts">
+const title = "Independent Alternative Hip-Hop Duo";
+const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.";
+
 useSeoMeta({
-    title: "Independent Alternative Hip-Hop Duo",
-    description: "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.",
-    ogTitle: "Alternate Era | Independent Alternative Hip-Hop Duo",
+    title,
+    description,
+    ogTitle: `Alternate Era | ${title}`,
     ogDescription: "Music, animated visuals, comedy skits, and gaming livestreams by Alternate Era.",
 });
 
@@ -22,8 +25,8 @@ defineOgImage("AeOg", {
 });
 
 defineWebPage({
-    name: "Alternate Era | Refined Chaos",
-    description: "Alternate Era Entertainment. Skits, Music, Gaming, and pure chaos.",
+    name: title,
+    description,
     publisher: {
         "@id": "#identity"
     }

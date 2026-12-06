@@ -39,6 +39,10 @@ export default defineNuxtConfig({
     robots: {
         groups: [
             {
+                userAgent: ["*"],
+                disallow: [""], // Preserve the existing default for all other crawlers.
+            },
+            {
                 comment: "AI search and user-directed retrieval",
                 userAgent: [
                     "OAI-SearchBot",
@@ -48,7 +52,9 @@ export default defineNuxtConfig({
                     "PerplexityBot",
                     "Perplexity-User",
                 ],
-                allow: ["/"],
+                allow: ["/$", "/about$", "/llms.txt$", "/robots.txt$", "/sitemap.xml$"],
+                // A literal "/" here makes Nuxt Robots mark the entire group noindex.
+                disallow: ["/*"],
             },
         ],
     },
