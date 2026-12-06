@@ -98,7 +98,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                         </div>
                     </div>
                     <div class="flex-1 w-full">
-                        <div v-if="youtubeData?.videos && youtubeData.videos.length > 0" class="aspect-video bg-base-100/50 backdrop-blur rounded-box border border-accent/50 box-neon shadow-2xl overflow-hidden group">
+                        <div v-if="youtubeData && 'videos' in youtubeData && youtubeData.videos[0]" class="aspect-video bg-base-100/50 backdrop-blur rounded-box border border-accent/50 box-neon shadow-2xl overflow-hidden group">
                            <videoplayer :video-id="youtubeData.videos[0].id" class="w-full h-full object-cover" />
                         </div>
                         <div v-else class="aspect-video bg-base-100/50 backdrop-blur rounded-box border border-accent/50 box-neon shadow-2xl flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
@@ -120,7 +120,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     <p class="text-xl text-base-content/70 max-w-2xl mx-auto">Unfiltered comedy, short films, and absolute madness.</p>
                 </div>
                 
-                <div v-if="youtubeShortsData?.videos && youtubeShortsData.videos.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div v-if="youtubeShortsData && 'videos' in youtubeShortsData && youtubeShortsData.videos.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div v-for="(video, index) in youtubeShortsData.videos" :key="video.id" class="card bg-base-100 shadow-2xl overflow-hidden box-neon hover:scale-[1.02] transition-transform duration-300 border border-base-300">
                         <div class="aspect-video bg-neutral flex items-center justify-center relative group">
                             <div :class="['absolute inset-0 transition-colors z-10 pointer-events-none group-hover:bg-transparent', index % 2 === 0 ? 'bg-primary/20' : 'bg-secondary/20']"></div>

@@ -1,23 +1,13 @@
 <script setup lang="ts">
 import { themeChange } from "theme-change";
 import { onMounted } from "vue";
-import { useColorStore } from "~/stores/colorchange";
-
-const colorStore = useColorStore();
 
 const themes = ["night", "luxury"];
 
 onMounted(() => {
     themeChange(false);
-    getTheme();
+    if (!localStorage.getItem("theme")) localStorage.setItem("theme", "luxury");
 });
-
-const getTheme = () => {
-    const theme = colorStore.getTheme;
-    localStorage.setItem("theme", theme);
-    colorStore.setTheme(theme);
-    return theme;
-};
 </script>
 <template>
     <div class="dropdown dropdown-end">
