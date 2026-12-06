@@ -9,13 +9,13 @@ const latestVisuals = musicCatalog
     .slice(0, 3);
 
 const title = "Independent Alternative Hip-Hop Duo";
-const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, comedy skits, and gaming livestreams.";
+const description = "Alternate Era is an independent alternative hip-hop duo and multimedia creator collective making music, animated visuals, and gaming livestreams.";
 
 useSeoMeta({
     title,
     description,
     ogTitle: `Alternate Era | ${title}`,
-    ogDescription: "Music, animated visuals, comedy skits, and gaming livestreams by Alternate Era.",
+    ogDescription: "Music, animated visuals, and gaming livestreams by Alternate Era.",
 });
 
 const img = useImage();
@@ -68,7 +68,6 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                         ENTERTAINMENT // REFINED CHAOS
                     </p>
                     <div class="flex flex-wrap justify-center gap-4 mb-10">
-                        <a href="#skits" class="btn btn-outline border-primary text-primary-content hover:bg-primary hover:text-base-100 box-neon-primary rounded-none border-2">Skits</a>
                         <NuxtLink :to="musicPagePaths.discography" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">Music</NuxtLink>
                         <a href="#gaming" class="btn btn-outline border-accent text-accent-content hover:bg-accent hover:text-base-100 box-neon-accent rounded-none border-2">Gaming</a>
                         <a href="/about" class="btn btn-outline border-secondary text-secondary-content hover:bg-secondary hover:text-base-100 box-neon-secondary rounded-none border-2">About</a>
@@ -76,7 +75,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                     </div>
                 </div>
                 <div class="mt-12 animate-bounce">
-                    <a href="#skits" class="text-base-content/50 hover:text-primary transition-colors">
+                    <a href="#gaming" aria-label="Scroll to Gaming" class="text-base-content/50 hover:text-primary transition-colors">
                         <Icon name="heroicons:chevron-down" class="w-10 h-10" />
                     </a>
                 </div>
@@ -215,7 +214,7 @@ const { data: youtubeShortsData } = await useFetch('/api/youtube-shorts');
                 <div class="max-w-2xl mx-auto bg-base-200 p-8 md:p-12 rounded-2xl border border-primary/30 shadow-2xl box-neon-primary relative overflow-hidden group hover:border-primary transition-colors">
                     <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary via-secondary to-accent group-hover:w-2 transition-all"></div>
                     <h2 class="text-4xl font-black mb-2 uppercase tracking-wide text-center">Join The Cult</h2>
-                    <p class="text-center text-base-content/70 mb-8">Get the latest skits, music drops, and stream schedules before anyone else.</p>
+                    <p class="text-center text-base-content/70 mb-8">Get the latest music drops and stream schedules before anyone else.</p>
                     
                     <div class="relative z-10 w-full">
                         <Contactform />

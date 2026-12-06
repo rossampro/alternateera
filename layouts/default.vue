@@ -14,7 +14,6 @@ import { musicPagePaths } from "../shared/music-catalog";
                     <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-200 rounded-box w-52 gap-2">
                         <li><a href="/">Home</a></li>
                         <li><a href="/about">About</a></li>
-                        <li><a href="/#skits">Skits</a></li>
                         <li><NuxtLink :to="musicPagePaths.discography">Music</NuxtLink></li>
                         <li><a href="/#gaming">Gaming</a></li>
                         <li><a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer">Store</a></li>
@@ -29,7 +28,6 @@ import { musicPagePaths } from "../shared/music-catalog";
             <ul class="menu menu-horizontal px-1 gap-4 font-bold tracking-wide">
                     <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
                     <li><a href="/about" class="hover:text-primary transition-colors">About</a></li>
-                    <li><a href="/#skits" class="hover:text-primary transition-colors">Skits</a></li>
                     <li><NuxtLink :to="musicPagePaths.discography" class="hover:text-secondary transition-colors">Music</NuxtLink></li>
                     <li><a href="/#gaming" class="hover:text-accent transition-colors">Gaming</a></li>
                     <li><a href="https://alternate-era.printify.me/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Store</a></li>
