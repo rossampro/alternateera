@@ -7,6 +7,7 @@ useHead({
         "data-theme": "cosmicVoid",
         class: "dark"
     },
+    link: [{ rel: "describedby", href: "/llms.txt" }],
     meta: [
         {
             name: "description",
@@ -17,11 +18,6 @@ useHead({
             content: "p8074ww5ycdocb8c9pdyvo2m35bh89",
         },
     ],
-});
-
-useSeoMeta({
-    title: "Alternate Era",
-    description: "Official website for Alternate Era",
 });
 </script>
 <template>

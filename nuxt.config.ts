@@ -18,7 +18,7 @@ export default defineNuxtConfig({
     css: ["~/assets/app.css"],
     site: {
         name: "Alternate Era",
-        url: "https://alternateera.com",
+        url: "https://www.alternateera.com",
     },
     schemaOrg: {
         identity: defineOrganization({
@@ -30,12 +30,28 @@ export default defineNuxtConfig({
         meta: {
             title: "Alternate Era",
             description: "Mind-bending Alternative Hip Hop Fusion",
-            ogImage: "/og-image.png",
+            ogImage: "/alteralogotransparent.png",
             ogTitle: "Alternate Era",
             ogDescription: "Mind-bending Alternative Hip Hop Fusion",
         },
     },
     aiReady: false,
+    robots: {
+        groups: [
+            {
+                comment: "AI search and user-directed retrieval",
+                userAgent: [
+                    "OAI-SearchBot",
+                    "ChatGPT-User",
+                    "Claude-SearchBot",
+                    "Claude-User",
+                    "PerplexityBot",
+                    "Perplexity-User",
+                ],
+                allow: ["/"],
+            },
+        ],
+    },
     skewProtection: false,
     vite: {
         plugins: [tailwindcss()],
