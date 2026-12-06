@@ -21,6 +21,7 @@ import {
     musicListeningLinks,
     musicPagePaths,
     releaseFormats,
+    youtubeWatchUrl,
 } from "../../shared/music-catalog";
 
 const link = (name: string, url: string) => `[${name}](${url})`;
@@ -87,8 +88,8 @@ export function renderMusicLlms() {
             );
             if (recording)
                 sources.push(link("MusicBrainz recording", recording));
-            if (track.visualUrl)
-                sources.push(link("Official animated visual", track.visualUrl));
+            if (track.visual)
+                sources.push(link("Official animated visual", youtubeWatchUrl(track.visual.videoId)));
             return `- ${link(title, track.pagePath ? siteOrigin + track.pagePath : listening[0].url)}: ${details.join("; ")}. ${sources.join(" · ")}`;
         }),
         "",

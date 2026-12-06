@@ -8,13 +8,14 @@ import {
     musicListeningLinks,
     musicPagePaths,
     releaseFormats,
+    youtubeWatchUrl,
 } from "../../../shared/music-catalog";
 
 const album = getCatalogAlbum("level-up");
 const musicBrainzRelease = getMusicBrainzRelease(album);
 const releaseDate = formatMusicDate(album.date);
 const listeningLinks = musicListeningLinks("album", album);
-const titleTrackVisual = album.tracks[0]?.visualUrl;
+const titleTrackVisual = album.tracks[0]?.visual;
 const title = `${album.name} | ${artistName}`;
 const artworkAlt = `${album.name} album cover by ${artistName}`;
 const description = `${album.name} is an independent alternative hip-hop album by ${artistName}, released ${releaseDate}. Stream the album and explore all ${album.tracks.length} tracks and their credits.`;
@@ -100,7 +101,7 @@ useMusicSchema({ album });
                 />
                 <a
                     v-if="titleTrackVisual"
-                    :href="titleTrackVisual"
+                    :href="youtubeWatchUrl(titleTrackVisual.videoId)"
                     class="link link-secondary mt-4 inline-block"
                 >
                     Watch the title track’s official animated visual on YouTube
